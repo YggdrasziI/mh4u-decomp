@@ -63,15 +63,15 @@ before b921: b1049, b1440 or b1454 with `MPCore`, as zlib 1.2.5. So this is plai
 share, which the sweep finds at two addresses (`crc32` 0x00D62D68, `crc32_big` 0x00D63240,
 `flush_pending` 0x00D672EC, `zcalloc` 0x00D8C304, `zcfree` 0x00D8C30C).
 
-Linked from the unaltered source (2026-12-17, `libs/zlib-1.2.1/`): 7 units, 28 functions
+Linked from the unaltered source (2026-12-17, `libs/zlib-1.2.1/`): 7 units, 29 functions
 and every table, all at 100 %. coddog placed the functions the exact sweep does not tell
 apart (`inflate` 0x00D6CC08, `scan_tree` 0x00D88400, `send_tree` 0x00D88620,
 `updatewindow` 0x00D8B864: each next to its 1.2.5 namesake, the name sort puts them side
 by side); the allocators come from the literal pools of `deflateInit2_` and
 `inflateInit2_`. Both copies define the same names, so this one is compiled under the
-analysis names (`--preinclude` of `libs/zlib-1.2.1/stub/names.h`). Not in this copy:
-`inflateInit_` (dropped by the original link), `inflateReset` (inlined in
-`inflateInit2_`), and `inflate_fast`: `inflate` calls `fn_00D6E448` (0x4C0 bytes), which
+analysis names (`--preinclude` of `libs/zlib-1.2.1/stub/names.h`). `inflateInit_` 0x00D6E2F4 was found
+later by `tools/clone_units.py` (the same bytes as 1.2.5's). Not in this copy:
+`inflateReset` (inlined in `inflateInit2_`), and `inflate_fast`: `inflate` calls `fn_00D6E448` (0x4C0 bytes), which
 is not the 1.2.1 `inflate_fast` (0x750 bytes); open.
 
 ## Game code

@@ -30,6 +30,7 @@
 #define inflate_fast        fn_00D6E448
 #define inflate_table       fn_00D6E908
 #define inflateEnd          fn_00D6E2A8
+#define inflateInit_        fn_00D6E2F4
 #define inflateInit2_       fn_00D6E304
 #define scan_tree           fn_00D88400
 #define send_tree           fn_00D88620
@@ -61,10 +62,9 @@
 #define static_ltree        lbl_00E43224
 #define z_errmsg            lbl_00E43B54
 
-/* Functions of this source that the image does not hold (the original link dropped
-   inflateInit_; inflateReset is inlined in inflateInit2_). zlib 1.2.5 defines the same names in
-   symbols.txt, so they are renamed out of its way. The prefix is ours, not a real name. */
-#define inflateInit_        unlinked_inflateInit_
+/* A function of this source that the image does not hold: inflateReset is inlined in
+   inflateInit2_. zlib 1.2.5 defines the same name in symbols.txt, so it is renamed out
+   of its way. The prefix is ours, not a real name. */
 #define inflateReset        unlinked_inflateReset
 
 #endif
