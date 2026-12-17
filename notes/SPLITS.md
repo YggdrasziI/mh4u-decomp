@@ -36,6 +36,27 @@ classes of that name length):
 Consequences: neighbours in the image belong to the same class, not to the same file; one
 source file has many ranges. A unit takes the functions of one class, or one function.
 
+### Templates and inline functions at the end (2026-12-18)
+
+armcc 4.1 b1049 (`--split_sections`) puts a template instantiation in a section named
+`t.<mangled name>`, next to an empty one of the bare name, instead of `i.<mangled name>`
+(test compile of a class template and an out-of-line function). Sorted by section name,
+all `t.` sections come after all `i.` ones. In the image the last `i.` names are zlib
+1.2.1's `zcalloc` and `zcfree` (0x00D8C304-0x00D8C31C), and what follows, up to the end
+of `.text` (0x00DEC784), matches template and inline code:
+
+- 36-38 % of its functions of 16 bytes or more have an identical copy (`tools/ctr/clone_units.py`),
+  against 11 % before 0x00D8C000;
+- the functions found only in one class's vtables are inline virtual functions of
+  `MtObject` (0x00D8C778) and `MtArray` (0x00D91CEC-0x00D92744, ten);
+- the largest family there (35 functions of 60 bytes, 0x00DC39F4 up) is a recursive walk
+  of a binary tree that puts each node on a free list, the shape of a container template.
+
+So 0x00D8C31C-0x00DEC784 is hypothesis: template instantiations and inline functions of
+the game and of its libraries, sorted by mangled name again. Not a library region; the
+functions of DQMJ3 that coddog pairs with it lie after DQMJ3's zlib too
+(0x006B0000-0x00710000), so DQMJ3 has the same layout.
+
 ## Function bounds
 
 - 40,034 functions from `tools/ctr/analyze.py` with proven entries
@@ -57,9 +78,38 @@ source file has many ranges. A unit takes the functions of one class, or one fun
 |---|---|---|
 | 0x00100000-0x00104604 | C library and start-up | `__ctr_start`; 198 of the 327 Thumb functions; ends after the last of them |
 | 0x002FCD84-0x003038D0 | C library, second part | the other 129 Thumb functions; `malloc` 0x002FD638, `free` 0x002FF1D4, `__aeabi_memcpy` 0x002FF22C, named by zlib's calls |
+| 0x00486160-0x0055E8C8 | Network libraries (NEX, PIA), 3,784 functions | below |
+
+### Network libraries (2026-12-18)
+
+Calls are counted from the image (`BL`/`BLX`). Of the calls made by groups of 200
+functions, those that leave 0x00470000-0x00572000 and do not go to the C library are
+10-22 % over 0x00483000-0x00558000, 34-35 % for the two groups next to it and 64-86 %
+beyond (the
+density of 0x10000-byte windows, `tools/link_density.py`, does not show it as well: NEX
+calls across windows, 0.05-0.61). Scoring each function by its links into
+0x00488000-0x00550000 (`link_density.py --core`) gives two edges within a few functions: 0.00 up to `fn_004860C4`, 0.70 from `fn_00486160`; 0.25 at `fn_0055E670`, then
+0.00 from `fn_0055E8C8` (3 to 12 links each). The block holds NEX's UTF-16 strings
+(`prudp:/` 0x004883CC-0x0050EBE0, `Transport Buffer Thread`, `ConnectionManager`
+0x004D714C) and PIA's (`pia`, 0x0052EF24-0x0054C3B0). coddog pairs 1,554 of its functions
+with DQMJ3's network region (NEX 3.9.1, PIA, CTR-SDK clients): 1,152 of them fall in this
+block.
+
+Around it, the calls of 0x004748CC-0x00486160 and 0x0055E8C8-0x00571A00 mostly stay in
+0x00470000-0x00572000 too (by groups of 12 functions, 0-35 % leave it, a few groups up to
+65 %; 95-97 % just before 0x00473CAC), without a sharp edge: likely the CTR-SDK
+network clients of DQMJ3's region and their neighbours in the name sort. Not a region.
+In the name order the block lies among the `_ZN2` names (`_ZN2x` 0x003E6000, `_ZN3x`
+0x00579000), where `nn::nex` and `nn::pia` (`_ZN2nn3nex`, `_ZN2nn3pia`) would be:
+hypothesis, the namespaces are not in the image.
+
+`game/unit_005245E8.cpp` (one of the getDTI-shaped functions whose global is not a
+registered DTI, `notes/CLASSES.md`) is inside the block: likely library code; its unit
+keeps the `game` category until that is settled.
 
 Not regions, but located: class static initializers 0x00D1D964-0x00D5B2xx; `sead`
-0x005AFE80-0x005B2A00; `nn::camera` error strings 0x006936CC-0x00694310.
+0x005AFE80-0x005B2A00; `nn::camera` error strings 0x006936CC-0x00694310; template
+instantiations and inline functions 0x00D8C31C-0x00DEC784 (above).
 
 ## Data
 

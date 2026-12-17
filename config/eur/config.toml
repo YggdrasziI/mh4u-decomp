@@ -73,3 +73,12 @@ id = "sdk"
 name = "C library"
 start = 0x002FCD84
 end = 0x003038D0
+
+# Network libraries NEX and PIA: a call-graph block (first and last function linked to it),
+# with NEX's UTF-16 strings (prudp:/, Transport Buffer Thread, ConnectionManager), PIA's
+# strings, and 1,152 functions that coddog pairs with DQMJ3's network region.
+[[regions]]
+id = "net"
+name = "Network libraries (NEX, PIA)"
+start = 0x00486160
+end = 0x0055E8C8

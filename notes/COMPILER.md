@@ -23,6 +23,10 @@ sweep's rule, since each is found at hundreds of addresses (their clones). Nothi
 b713 to b1454 apart yet: in zlib only large functions did (`build_tree`, `deflate_slow`,
 2 KB with loops). A game function of that kind, once matched, is to be swept.
 
+Section names (2026-12-18, b1049 `--split_sections`): an out-of-line function goes in
+`i.<mangled name>`, a template instantiation in `t.<mangled name>`; the order this gives
+in the image is in `notes/SPLITS.md`.
+
 `configure.py` uses b1049 everywhere. A build that is not in the archive can not be ruled
 out.
 
