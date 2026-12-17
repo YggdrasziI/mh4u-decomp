@@ -20,6 +20,14 @@ Techniques proven on this game, by symptom. What other armcc projects found:
 - **Field copies**: armcc keeps the order of the assignments in the source
   (`fn_001609F4`: 0x0, 0x4, 0x6, 0x2, 0x5, 0x7, 0x8).
 
+- **`mov r0, r0` where a call was** (armlink removed a call to an empty function): a
+  local `__declspec(noinline) static void fn_inline_<address>() {}` called there; the
+  linker writes `mov r0, r0` back (`fn_005DD1DC`, `fn_005DD7BC`, `fn_005DDB7C`).
+- **`ldr rK, =0xFFF6D054; sub rB, r0, rK`**: a local pointer to the sub-object at
+  0x92FAC of the object (`fn_005DD1DC`, `fn_005DD674`, `fn_005DD7BC`).
+- **A loop or tests merged, threaded or unrolled where the original keeps them**: a
+  `static inline` helper, or a `do { } while (++i < N)` loop (`fn_001BADF0`, `fn_00B46708`).
+
 ## Tried, not matched
 
 - `fn_001D4114` (turns a 16-bit angle by a step): the float product is computed before the
