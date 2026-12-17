@@ -1,0 +1,27 @@
+# Matching notes
+
+Techniques proven on this game, by symptom. What other armcc projects found:
+`tools/common/docs/armcc.md`. A technique proven elsewhere is a lead here.
+
+## Tools
+
+- `python tools/disasm.py <symbol>`: the original function.
+- `python tools/common/asm_compare.py <unit> <symbol>`, `python tools/why_diff.py <unit>
+  <symbol>`: differences.
+- `python tools/reloc_names.py`: names the callees of a function whose bytes match.
+
+## Entries
+
+- **Data table below 100 % while its bytes are right**: integers that look like addresses
+  became relocations in the split object. Add `no_pointers` (or `function_pointers`) to the
+  symbol in `symbols.txt` (zlib `lenfix`, `configuration_table`).
+- **Last function of a run 4 bytes too long, ending in 0xFFFFFFFF**: alignment fill counted
+  in the function; shorten it in `symbols.txt` and `splits.txt` (`flush_pending`).
+- **Field copies**: armcc keeps the order of the assignments in the source
+  (`fn_001609F4`: 0x0, 0x4, 0x6, 0x2, 0x5, 0x7, 0x8).
+
+## Tried, not matched
+
+- `fn_001D4114` (turns a 16-bit angle by a step): the float product is computed before the
+  subtraction in the original, after it in the draft `u16 step = (u16)(speed * t); u16 d =
+  to - from;`. Every build.

@@ -1,0 +1,51 @@
+# Class registry (MT Framework DTI)
+
+Every class of Capcom's MT Framework with run-time type information has a static
+`MtDTI` object. Its static initializer calls the `MtDTI` constructor (`fn_005BFABC`):
+
+| Argument | Meaning | Evidence |
+|---|---|---|
+| r0 | the class's DTI object (`.bss`) | stored to |
+| r1 | class name, an inline string | `uEm016`, `sMhCec`... |
+| r2 | DTI object of the parent class | 992 of 993 are a registered class; `MtObject` has none |
+| r3 | size of an instance | kept in the low bits of `[dti, #0x18]` |
+| stack 1 | class id; the hash of the name when 0 | stored to `[dti, #0x1C]` |
+| stack 2, 3 | 3 and 6 bits of `[dti, #0x18]` (bits 29-31, 23-28) | meaning not identified |
+
+`python tools/dti_classes.py` reads the 993 registrations from the image: name, parent,
+size, DTI address, initializer, vtables. `--tree` prints the hierarchy (8 levels under
+`MtObject`), a name filters (`python tools/dti_classes.py uEm`), `--json` writes everything.
+
+## Vtables
+
+1,094 vtables are found by slot 4, the class's `getDTI` (`ldr r0, =dti; bx lr`, one
+function per class for 979 of 982). There is no C++ RTTI: the two words before a table
+are zero for 809 of them. A slot is 0 where armlink removed the function.
+
+| Slot | Function | Status |
+|---|---|---|
+| 0, 1 | destructors | hypothesis (usual order of the ABI; one of the two is often removed) |
+| 4 | `getDTI` | proven |
+
+## `MtDTI` layout (from its constructor)
+
+| Offset | Content |
+|---|---|
+| 0x00 | vtable |
+| 0x04 | name |
+| 0x08 | next sibling |
+| 0x0C | first child |
+| 0x10 | parent |
+| 0x14 | next class with the same low byte of the id |
+| 0x18 | size and flags, bit field |
+| 0x1C | id: hash of the name (`fn_005BF8B0`) without its top bit |
+
+The hash is CRC-32 (the standard table, at 0x00E30340) started at 0xFFFFFFFF, without the
+final inversion: `~zlib.crc32(name) & 0x7FFFFFFF` in Python. The low byte of the id indexes
+a table of 256 lists.
+
+## Naming
+
+A class name read here is proven. It does not prove the name of its methods, nor which
+class a function belongs to; a function found only in the vtables of one class belongs to
+it. Function names are not in the image.
