@@ -228,6 +228,23 @@ coddog 0.6.3 accepts no ARM platform name, so `decomp.yaml` says `psp` and the 3
 functions are left out (`--platform n3ds` for a later coddog). The platform only matters
 to a hash that these commands do not use.
 
+## Clones of finished functions
+
+`python tools/clone_units.py` (after `ninja`) lists the functions still in assembly whose
+bytes are those of a function at 100 %, apart from the symbols of their relocations,
+when the symbols of both pair one to one: the template's source with other names gives
+them. It reads the split objects, where a relocated field holds only its addend, so no
+instruction has to be decoded; a string the split put in an object stands for its
+content. `--constants` also takes literal pool words that differ (not instruction
+immediates), `--out DIR` writes a draft unit and its split block for each clone of a
+one-function unit, and `families` lists the unsplit functions that repeat each other
+and nothing finished yet: what to write first.
+
+A clone is a candidate: same bytes do not prove the same types. First run (2026-12-17):
+the `getDTI` template `game/unit_005DDBC4.cpp` gives 1,017 clones, every function
+`ldr r0, =<symbol>; bx lr` (`getDTI` and other functions returning a global's address);
+`families` finds 1,249 families of 7,065 functions.
+
 ## Changes for this project
 
 On top of the changes dqmj3-decomp made to BigRed's tools (listed in `notes/PROVENANCE.md`):
