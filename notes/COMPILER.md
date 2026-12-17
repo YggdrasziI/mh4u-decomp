@@ -13,8 +13,15 @@ one address of `.text`.
 |---|---|---|
 | zlib 1.2.5 | 4.1 b1049, b1440 or b1454, `--c90 --cpu=MPCore -O3 -Otime` | proven, linked; the three builds are not told apart |
 | zlib 1.2.1 (second copy) | the same | proven, linked (28 functions and the tables) |
-| Game | 4.1, b713 or later; not 4.0, 4.1 b561 or 5.04 b82 | two functions only |
+| Game | 4.1, b713 or later; not 4.0, 4.1 b561 or 5.04 b82 | two functions only (sweep of 2026-12-18 below) |
 | `sead`, SDK parts shared with New Super Mario Bros. 2 | 4.1, b713 or later | proven for the functions found |
+
+Sweep of the game sources (2026-12-18, the 6 distinct sources: the two written by hand
+and the 4 templates of `clone_units.py`): the two written by hand are found with every
+4.1 build from b713 on (`fn_00140050` not with 5.04 b82); the templates are left out by the
+sweep's rule, since each is found at hundreds of addresses (their clones). Nothing tells
+b713 to b1454 apart yet: in zlib only large functions did (`build_tree`, `deflate_slow`,
+2 KB with loops). A game function of that kind, once matched, is to be swept.
 
 `configure.py` uses b1049 everywhere. A build that is not in the archive can not be ruled
 out.
