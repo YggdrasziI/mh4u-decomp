@@ -151,9 +151,19 @@ config.cflags = cflags_base
 SPLIT_UNITS = re.findall(
     r"^(\S+):$", Path(f"config/{config.version}/splits.txt").read_text(encoding="utf-8"), re.M
 )
-GAME_UNITS = [name for name in SPLIT_UNITS if name.startswith("game/")]
+# A game unit without its source yet (cut for try_unit.py) stays in assembly.
+GAME_UNITS = [name for name in SPLIT_UNITS
+              if name.startswith("game/") and Path("src", name).exists()]
 # Game units not at 100 % yet (the gap is noted in TASKS.md)
-GAME_NON_MATCHING: set[str] = set()
+GAME_NON_MATCHING: set[str] = {
+    "game/unit_00251EBC.cpp",
+    "game/unit_002B6638.cpp",
+    "game/unit_00339E50.cpp",
+    "game/unit_00356ED4.cpp",
+    "game/unit_005A3740.cpp",
+    "game/unit_005E59F4.cpp",
+    "game/unit_00B46708.cpp",
+}
 
 config.libs = [
     {

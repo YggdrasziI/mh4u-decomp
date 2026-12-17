@@ -13,7 +13,7 @@ one address of `.text`.
 |---|---|---|
 | zlib 1.2.5 | 4.1 b1049, b1440 or b1454, `--c90 --cpu=MPCore -O3 -Otime` | proven, linked; the three builds are not told apart |
 | zlib 1.2.1 (second copy) | the same | proven, linked (28 functions and the tables) |
-| Game | 4.1, b713 or later; not 4.0, 4.1 b561 or 5.04 b82 | two functions only (sweep of 2026-12-18 below) |
+| Game | 4.1 b791, b844, b921, b1049, b1440 or b1454; not 4.0, 4.1 b561, b713, b894 or 5.04 b82 | 13 functions (sweeps of 2026-12-18 below) |
 | `sead`, SDK parts shared with New Super Mario Bros. 2 | 4.1, b713 or later | proven for the functions found |
 
 Sweep of the game sources (2026-12-18, the 6 distinct sources: the two written by hand
@@ -26,6 +26,14 @@ b713 to b1454 apart yet: in zlib only large functions did (`build_tree`, `deflat
 Section names (2026-12-18, b1049 `--split_sections`): an out-of-line function goes in
 `i.<mangled name>`, a template instantiation in `t.<mangled name>`; the order this gives
 in the image is in `notes/SPLITS.md`.
+
+Sweep of 11 leaf functions with loops or switches matched on 2026-12-18 (the first
+region batch, `game/unit_00133FC0.cpp` and others): 9 are found with every 4.1 build from
+b713 on; `fn_003C3728` (a float search loop, 208 bytes) not with b713, `fn_00CBFE48`
+(nested sparse switches, 192 bytes) not with b894. So the game is built with b791, b844,
+b921, b1049, b1440 or b1454: b1049, the build of zlib, is consistent. The 7 functions
+left unfinished in that batch (86-99.6 %) score the same with every build from b791 on,
+and lower with the others: their gaps are in the source, not the compiler.
 
 `configure.py` uses b1049 everywhere. A build that is not in the archive can not be ruled
 out.
