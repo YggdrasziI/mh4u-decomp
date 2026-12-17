@@ -55,7 +55,9 @@ def main() -> None:
                 errors.append(str(e).split(": ", 1)[-1])
                 continue
             start = image.offset(placement.address)
-            overlaps += any(written[start : start + len(data)])
+            if any(written[start : start + len(data)]):
+                overlaps += 1
+                print(f"  overlap: {unit.name} {placement.section.name} at 0x{placement.address:08X}")
             out[start : start + len(data)] = data
             written[start : start + len(data)] = b"\x01" * len(data)
 

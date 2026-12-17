@@ -48,3 +48,10 @@ section = ".conststring"
 address = 0x00E8079C
 size = 0x3BBDF
 char_size = 1
+
+# Static initializer table: 954 words at the end of .rodata, each the offset from the
+# word to an initializer function (+1 for Thumb). Evidence in notes/SPLITS.md.
+
+[init_array]
+address = 0x00EBEEA8
+size = 0xEE8

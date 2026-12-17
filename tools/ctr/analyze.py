@@ -14,6 +14,12 @@ improvements to the analysis itself.
 
 Usage:
     python tools/ctr/analyze.py config/eur/config.toml [--dry-run] [--regenerate]
+        [--entries FILE]
+
+--entries gives function entries known from elsewhere, one address per line, +1 for
+Thumb (tools/dti_classes.py --entries writes the targets of the class vtables). The
+static initializers of [init_array] are entries too. The analysis then runs again while
+the calls it found contradict the ARM/Thumb state it guessed.
 """
 
 import argparse
@@ -30,6 +36,7 @@ from ctr.image import Image, VersionConfig
 from ctr.symbols import TYPE_FUNCTION, TYPE_OBJECT, SplitRange, Splits, Symbol, SymbolTable
 
 ENTRY_NAME = "__ctr_start"
+MAX_PASSES = 8
 AUTO_NAME = re.compile(r"^(?:(?:fn|lbl)_[0-9A-F]{8}|__ctr_start)$")
 
 
@@ -336,6 +343,25 @@ class Discovery:
             addr, thumb = self.next_function(prev, max(end, addr + (2 if thumb else 4)))
         print(f"  tiling .text: {len(self.functions)} functions")
 
+    def contradicted(self) -> Dict[int, bool]:
+        """
+        Functions whose guessed state the calls to them contradict: `bl` keeps the state
+        and `blx` changes it, so a call proves the state of its target. Functions with
+        control flow that could not be followed do not count, they may not be code.
+        """
+        votes: Dict[int, List[int]] = {}
+        for info in self.infos.values():
+            if info.suspicious:
+                continue
+            for ref in info.branches:
+                if ref.kind == arm.KIND_CALL and self.in_text(ref.target):
+                    votes.setdefault(ref.target, [0, 0])[ref.target_thumb] += 1
+        return {
+            addr: thumb > as_arm
+            for addr, (as_arm, thumb) in votes.items()
+            if as_arm != thumb and self.functions.get(addr) != (thumb > as_arm)
+        }
+
     def function_size(self, start: int) -> int:
         info = self.infos[start]
         limit = info.limit
@@ -399,6 +425,7 @@ def main() -> None:
         action="store_true",
         help="discard every automatically named symbol and analyze again, keeping the named ones",
     )
+    parser.add_argument("--entries", type=Path, help="known function entries, one per line")
     args = parser.parse_args()
 
     config = VersionConfig(args.config)
@@ -409,11 +436,25 @@ def main() -> None:
         existing = SymbolTable(s for s in existing if not AUTO_NAME.match(s.name))
 
     print("Discovering functions...")
-    disc = Discovery(image)
-    for sym in existing:
-        if sym.is_function:
-            disc.add_function(sym.address, sym.thumb)
-    disc.run()
+    entries: Dict[int, bool] = {s.address: s.thumb for s in existing if s.is_function}
+    words: List[int] = []
+    if args.entries:
+        words += [int(line, 16) for line in args.entries.read_text().split()]
+    if config.init_array is not None:
+        table = config.init_array
+        words += [(a + image.u32(a)) & 0xFFFFFFFF for a in range(table.address, table.end, 4)]
+    for word in words:
+        entries.setdefault(word & ~1, bool(word & 1))
+    for _ in range(MAX_PASSES):
+        disc = Discovery(image)
+        for addr, thumb in sorted(entries.items()):
+            disc.add_function(addr, thumb)
+        disc.run()
+        found = {a: t for a, t in disc.contradicted().items() if a not in entries}
+        print(f"  {len(found)} functions in the wrong state for the calls to them")
+        if not found:
+            break
+        entries.update(found)
 
     symbols: Dict[int, Symbol] = {}
     kept: List[Symbol] = list(existing)  # every existing symbol survives, aliases included
@@ -441,7 +482,10 @@ def main() -> None:
     for sym in existing:
         if not sym.is_function and sym.size and not AUTO_NAME.match(sym.name):
             owned.append(SplitRange(sym.section, sym.address, sym.end))
-    boundaries = sorted({r.start for r in owned} | {r.end for r in owned})
+    edges = {r.start for r in owned} | {r.end for r in owned}
+    if config.init_array is not None:
+        edges |= {config.init_array.address, config.init_array.end}
+    boundaries = sorted(edges)
     labels = sorted(discover_data(image, disc, owned))
     for i, addr in enumerate(labels):
         if addr in symbols:

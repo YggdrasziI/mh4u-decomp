@@ -548,7 +548,7 @@ class PlacedObject:
             if reloc.type == elf.R_ARM_TARGET1 and section.name == ".init_array":
                 # The game's static initializer table holds offsets, not addresses
                 addend = struct.unpack_from("<I", data, off)[0]
-                struct.pack_into("<I", data, off, (s + addend - p) & 0xFFFFFFFF)
+                struct.pack_into("<I", data, off, (((s + addend) | int(thumb)) - p) & 0xFFFFFFFF)
 
             elif reloc.type in (elf.R_ARM_ABS32, elf.R_ARM_TARGET1):
                 addend = struct.unpack_from("<I", data, off)[0]
