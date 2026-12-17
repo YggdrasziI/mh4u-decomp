@@ -32,6 +32,18 @@ are zero for 809 of them. A slot is 0 where armlink removed the function.
 the name `getDTI` says what the function does, it is not a name read in the image.
 All 991 are in C (2026-12-17): the other 990 are clones of that unit (`tools/ctr/clone_units.py`).
 
+## A function per class through the 6-bit field
+
+407 functions of 0x38 bytes, one per registered class (each refers to the DTI object of a
+different class: subclasses of `uShell` 59, `uEnemy` 56, `MtObject` 38, `cSystem` 32...),
+pass the class's DTI to `fn_001076CC`. It returns the entry of a 64-entry table
+(0x010BDC88) indexed by the 6-bit field of `[dti, #0x18]` (bits 23-28, the third stack
+argument of the constructor); the function then tail-calls slot 0x24 of that object with
+its two arguments and the class id (`[dti, #0x1C]`). Written as
+`game/unit_00106518.cpp` (`MtPhysicalAllocator`), the others are its clones (2026-12-17).
+Hypothesis, not proven: the field selects an allocator and the function is the class's
+allocation (`operator new`); its name and the roles of the arguments are not known.
+
 ## `MtDTI` layout (from its constructor)
 
 | Offset | Content |

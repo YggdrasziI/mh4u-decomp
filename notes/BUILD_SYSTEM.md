@@ -265,7 +265,8 @@ the `getDTI` template `game/unit_005DDBC4.cpp` gives 1,017 clones, every functio
 `ldr r0, =<symbol>; bx lr` (`getDTI` and other functions returning a global's address);
 `families` finds 1,249 families of 7,065 functions. The 1,017 drafts, one unit per
 function as in the other projects, all matched on the first compile and are linked;
-`configure.py` reads the game units from `splits.txt`.
+`configure.py` reads the game units from `splits.txt`. Second template: the largest
+small family (`game/unit_00106518.cpp`, 0x38 bytes) gave its 406 clones, all at 100 %.
 
 ## Changes for this project
 
