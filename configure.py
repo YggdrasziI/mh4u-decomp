@@ -141,6 +141,15 @@ config.cflags = cflags_base
 
 config.libs = [
     {
+        "lib": "game",
+        "cflags": cflags_base,
+        "progress_category": "game",
+        "objects": [
+            Object(Matching, "game/unit_00140050.cpp"),
+            Object(Matching, "game/unit_001609F4.cpp"),
+        ],
+    },
+    {
         # zlib 1.2.5 (zlib license, libs/zlib/README): 24 functions found byte for byte with
         # builds 1049, 1440 and 1454 and --cpu=MPCore (notes/COMPILER.md). libs/zlib/stub has
         # the headers armcc lacks. The image holds a second deflate / inflate, not identified.

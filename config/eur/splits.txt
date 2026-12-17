@@ -1,3 +1,9 @@
+game/unit_00140050.cpp:
+	.text       start:0x00140050 end:0x001400A0
+
+game/unit_001609F4.cpp:
+	.text       start:0x001609F4 end:0x00160A44
+
 zlib/adler32.c:
 	.text       start:0x00D83CE8 end:0x00D84098
 
