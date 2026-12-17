@@ -55,3 +55,21 @@ char_size = 1
 [init_array]
 address = 0x00EBEEA8
 size = 0xEE8
+
+# Library regions: progress categories of configure.py for code no source claims.
+# Evidence in notes/SPLITS.md. Most of .text is sorted by mangled name, where game and
+# library functions alternate: it is attributed unit by unit, not by address.
+
+# C library and start-up code: __ctr_start, 198 Thumb functions up to 0x00104602
+[[regions]]
+id = "sdk"
+name = "C library and start-up"
+start = 0x00100000
+end = 0x00104604
+
+# C library, second part: malloc, free, __aeabi_memcpy; the other 129 Thumb functions
+[[regions]]
+id = "sdk"
+name = "C library"
+start = 0x002FCD84
+end = 0x003038D0

@@ -6,7 +6,8 @@ The normal link (tools/ctr/link.py) copies from the original image everything th
 source file claims, so its SHA-1 check says nothing about the split. This check starts
 from an empty image instead: every object of build/<version>/delink/ is placed and
 relocated through symbols.txt, as a compiled object would be. A difference is a wrong
-symbol, a wrong relocation or bytes the split lost.
+symbol, a wrong relocation or bytes the split lost. An ARM function whose address or size
+is not a multiple of 4 is reported too: its state or its bounds are wrong.
 
 Usage (after `ninja split`):
     python tools/relink_check.py [--version eur] [--limit 40]
@@ -92,7 +93,15 @@ def main() -> None:
     print(f"{len(errors)} sections could not be relocated")
     for error in errors[: args.limit]:
         print(f"  {error}")
-    if wrong or missing or overlaps or errors:
+    text = config.section(".text")
+    unaligned = [
+        s for s in symbols.symbols
+        if s.type == "function" and text.contains(s.address) and not s.thumb and (s.address | s.size) & 3
+    ]
+    print(f"{len(unaligned)} ARM functions not aligned on 4 bytes")
+    for sym in unaligned[: args.limit]:
+        print(f"  {sym.name}: 0x{sym.size:X} bytes")
+    if wrong or missing or overlaps or errors or unaligned:
         raise SystemExit(1)
     print("split objects: OK")
 
