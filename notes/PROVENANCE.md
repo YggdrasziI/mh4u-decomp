@@ -5,7 +5,10 @@
 Source: [T3CHNOLOG1C/BigRed](https://github.com/T3CHNOLOG1C/BigRed) (**CC0-1.0**), commit
 `3236a656edbb8c6f353b53779445fed18c9cb4df`, as changed in the owner's dqmj3-decomp
 (**CC0-1.0**), commit `9aaf1de3adc83d7a2c4e5a8be32e606eab91ea64`, copied on 2026-12-17. The changes dqmj3-decomp
-made to each file are listed in its `notes/PROVENANCE.md`.
+made to each file are listed in its `notes/PROVENANCE.md`. Since 2026-12-17 `tools/ctr/` is
+the git submodule [YggdrasziI/3ds-decomp-tools](https://github.com/YggdrasziI/3ds-decomp-tools)
+(**CC0-1.0**), made from this project's copy, with `relink_check.py`, `clone_units.py` and
+`coddog_elf.py`.
 
 | Our file | Changes here |
 |---|---|
@@ -43,8 +46,8 @@ Git submodule [YggdrasziI/decomp-tools](https://github.com/YggdrasziI/decomp-too
 
 ## Own scripts
 
-`tools/relink_check.py`, `tools/dti_classes.py`, `tools/coddog_elf.py`.
+`tools/ctr/relink_check.py`, `tools/dti_classes.py`, `tools/ctr/coddog_elf.py`.
 
-`tools/clone_units.py`: after `clone_units.py` of the owner's wii-decomp-tools
+`tools/ctr/clone_units.py`: after `clone_units.py` of the owner's wii-decomp-tools
 (**CC0-1.0**), commit `86c6beb`: the same commands and pairing; the functions are read
 from the split objects instead of the assembly, drafts are made for one-function units.

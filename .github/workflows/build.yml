@@ -34,7 +34,7 @@ jobs:
 
       # The link copies what no source claims: this checks the split itself
       - name: Check the split
-        run: python tools/relink_check.py --version ${{ matrix.version }}
+        run: python tools/ctr/relink_check.py --version ${{ matrix.version }}
 
       # On failure, keep our compiled objects (our own code, no game bytes) to compare
       # with a local build

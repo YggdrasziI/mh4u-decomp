@@ -206,14 +206,14 @@ again without `--regenerate` either: it cuts some C library functions again (40,
 ## Checking the split
 
 `link.py` copies from the original image whatever no source claims, so `build/eur/code.bin: OK` says nothing about
-the split. `python tools/relink_check.py` (after `ninja split`) does: it starts from an empty image, places every
+the split. `python tools/ctr/relink_check.py` (after `ninja split`) does: it starts from an empty image, places every
 split object at the addresses of `symbols.txt`, applies its relocations and compares. On 2026-12-17 the result is
 identical, except for what no object holds: 76 bytes of alignment after Thumb functions and the string pool. On the
 first analysis it found six functions with a wrong state or wrong bounds that the normal build did not show.
 
 ## Similar functions (coddog)
 
-`python tools/coddog_elf.py` writes `build/eur/coddog/code.o` and its `decomp.yaml`: the
+`python tools/ctr/coddog_elf.py` writes `build/eur/coddog/code.o` and its `decomp.yaml`: the
 original `.text`, one symbol per function, and the mapping symbols (`$a`, `$t`, `$d`) of
 the split objects, so that objdiff reads each function in its state and skips its pools.
 `--root <project> --version <v>` does the same for another project with this layout (it
@@ -230,7 +230,7 @@ to a hash that these commands do not use.
 
 ## Clones of finished functions
 
-`python tools/clone_units.py` (after `ninja`) lists the functions still in assembly whose
+`python tools/ctr/clone_units.py` (after `ninja`) lists the functions still in assembly whose
 bytes are those of a function at 100 %, apart from the symbols of their relocations,
 when the symbols of both pair one to one: the template's source with other names gives
 them. It reads the split objects, where a relocated field holds only its addend, so no
@@ -256,7 +256,7 @@ On top of the changes dqmj3-decomp made to BigRed's tools (listed in `notes/PROV
   pointers). `no_pointers` keeps every word of the symbol as it is; `function_pointers` only relocates words that are
   the start of a function (`configuration_table`).
 - `tools/ctr/linker.py`: the entry of a Thumb function in the static initializer table keeps its +1.
-- `tools/relink_check.py`, `tools/dti_classes.py`, `tools/coddog_elf.py`: new.
+- `tools/ctr/relink_check.py`, `tools/dti_classes.py`, `tools/ctr/coddog_elf.py`: new.
 
 Attribute from dqmj3-decomp: `keep_pool` on a function keeps a trailing LDR-only literal pool in its size
 (`build_tree` of zlib).

@@ -43,7 +43,7 @@ license; every reuse is logged in `notes/PROVENANCE.md`.
   this game does not have.
 - [coddog](https://github.com/ethteck/coddog) (**Apache-2.0 / MIT**): similar functions,
   in one game or between two. Release 0.6.3 (checked by its SHA-256), run on the ELF that
-  `tools/coddog_elf.py` writes (`notes/BUILD_SYSTEM.md`). It compares opcodes, not
+  `tools/ctr/coddog_elf.py` writes (`notes/BUILD_SYSTEM.md`). It compares opcodes, not
   registers or constants: a match is a lead. First run (2026-12-17): 2,711 functions of this
   game have a match of at least 98 % in Dragon Quest Monsters: Joker 3 (469 at 100 %),
   mostly SDK code; it led to the second zlib (`notes/COMPILER.md`).

@@ -1,3 +1,6 @@
 [submodule "tools/common"]
 	path = tools/common
 	url = https://github.com/YggdrasziI/decomp-tools.git
+[submodule "tools/ctr"]
+	path = tools/ctr
+	url = https://github.com/YggdrasziI/3ds-decomp-tools.git

@@ -58,7 +58,7 @@ Evidence in `notes/COMPILER.md`; how the build works in `notes/BUILD_SYSTEM.md`.
 
 ## Acceptance criteria
 
-- Every build ends with `build\eur\code.bin: OK`, and `python tools/relink_check.py` with
+- Every build ends with `build\eur\code.bin: OK`, and `python tools/ctr/relink_check.py` with
   `split objects: OK`.
 - A unit is `Matching` in `configure.py` only when objdiff reports 100 % for all its
   functions and data and the build still matches. Anything else stays `NonMatching`, with

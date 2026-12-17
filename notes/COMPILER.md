@@ -70,7 +70,7 @@ apart (`inflate` 0x00D6CC08, `scan_tree` 0x00D88400, `send_tree` 0x00D88620,
 by side); the allocators come from the literal pools of `deflateInit2_` and
 `inflateInit2_`. Both copies define the same names, so this one is compiled under the
 analysis names (`--preinclude` of `libs/zlib-1.2.1/stub/names.h`). `inflateInit_` 0x00D6E2F4 was found
-later by `tools/clone_units.py` (the same bytes as 1.2.5's). Not in this copy:
+later by `tools/ctr/clone_units.py` (the same bytes as 1.2.5's). Not in this copy:
 `inflateReset` (inlined in `inflateInit2_`), and `inflate_fast`: `inflate` calls `fn_00D6E448` (0x4C0 bytes), which
 is not the 1.2.1 `inflate_fast` (0x750 bytes); open.
 
