@@ -1,6 +1,13 @@
 # Progress
 
-Milestones, newest last. Figures come from `build/eur/tracker/report.json`.
+`code.bin` of `eur` (update v1.1), from the objdiff report (`build/eur/tracker/report.json`).
+The badges, the card and the map in `progress/eur/` are drawn by
+`python tools/common/progress_badges.py --record`, which also appends the `HEAD` commit to
+`progress/eur/history.csv`.
+
+[![Progress card](../progress/eur/card.svg)](../progress/eur/card.svg)
+
+Milestones, newest last.
 
 | Date | Milestone | Code linked | Functions matched |
 |---|---|---|---|

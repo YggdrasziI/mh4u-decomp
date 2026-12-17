@@ -18,9 +18,26 @@ eur  | Europe, update v1.1, `CTR-U-BFGP` | `0a927cb1a59d90c8c806fed091b3755cd518
 Progress
 ========
 
-[![Fuzzy](progress/eur/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/eur/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/eur/linked.svg)](notes/PROGRESS.md)
+| Release | Product code | Progress |
+|---|---|---|
+| Monster Hunter 4 Ultimate (Europe), update v1.1 | `CTR-U-BFGP` | [![Fuzzy](progress/eur/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/eur/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/eur/linked.svg)](notes/PROGRESS.md) |
 
-[![Progress card](progress/eur/card.svg)](notes/PROGRESS.md)
+[![Progress map](progress/eur/map.svg)](notes/PROGRESS.md)
+
+- **Fuzzy**: objdiff fuzzy match score over all code.
+- **Perfect**: code that matches byte for byte.
+- **Linked**: code built from source and linked into the matching `code.bin`.
+
+On the map, each block is sized by its bytes of code in `code.bin`, by progress
+category: the game, the C library and start-up code, the other libraries (zlib), and
+the code not attributed yet. `.text` is sorted by function name, so game and library
+code alternate: a function is attributed when its unit is, not by address
+(`notes/SPLITS.md`). The card in [`notes/PROGRESS.md`](notes/PROGRESS.md) gives the same
+counts as bars, with data and functions. Both are drawn from the objdiff report by
+`tools/common/progress_badges.py` (submodule
+[decomp-tools](https://github.com/YggdrasziI/decomp-tools)). After a build,
+`python tools/common/progress_badges.py --record` redraws `progress/eur/` and adds the
+current commit to `progress/eur/history.csv`; commit the `progress/` folder with it.
 
 Dependencies
 ============

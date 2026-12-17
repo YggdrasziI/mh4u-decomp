@@ -36,3 +36,7 @@ target = "build/{version}/delink/{piece}.o"
 # The card's rows are the progress categories of configure.py, from the report
 [progress]
 rows = "categories"
+section_totals = true
+# Progress map of the README: code.bin by progress category
+map = true
+map_label = "code.bin"
