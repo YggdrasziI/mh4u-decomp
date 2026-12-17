@@ -34,6 +34,9 @@ game/unit_00131D20.cpp:
 game/unit_0013F230.cpp:
 	.text       start:0x0013F230 end:0x0013F23C
 
+game/unit_0013FB74.cpp:
+	.text       start:0x0013FB74 end:0x0013FB9C
+
 game/unit_0013FBA0.cpp:
 	.text       start:0x0013FBA0 end:0x0013FBD8
 
@@ -42,6 +45,9 @@ game/unit_0013FE50.cpp:
 
 game/unit_00140050.cpp:
 	.text       start:0x00140050 end:0x001400A0
+
+game/unit_0014EB1C.cpp:
+	.text       start:0x0014EB1C end:0x0014EB48
 
 game/unit_00155C34.cpp:
 	.text       start:0x00155C34 end:0x00155C6C
