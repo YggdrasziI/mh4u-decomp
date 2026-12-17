@@ -12,6 +12,7 @@ one address of `.text`.
 | Code | Compiler | Status |
 |---|---|---|
 | zlib 1.2.5 | 4.1 b1049, b1440 or b1454, `--c90 --cpu=MPCore -O3 -Otime` | proven, linked; the three builds are not told apart |
+| zlib 1.2.1 (second copy) | the same | proven by 22 functions, not linked |
 | Game | 4.1, b713 or later; not 4.0, 4.1 b561 or 5.04 b82 | two functions only |
 | `sead`, SDK parts shared with New Super Mario Bros. 2 | 4.1, b713 or later | proven for the functions found |
 
@@ -35,14 +36,31 @@ Unaltered public source, functions found out of 51 compiled:
 only. zlib 1.2.7 finds 10: the copy is 1.2.5, the version of the string at 0x00E3F078. The
 8 units are linked, code and tables (46,514 bytes).
 
-`deflateInit_` was also found, at 0x00D64708 in the other copy (below): its call goes to
-another `deflateInit2_`, so the name was not applied.
+`deflateInit_` was also found, at 0x00D64708: it belongs to the other copy (below).
 
-**Second copy.** Functions interleaved with this copy's by the name sort, with the same
-error strings (0x00D6D18C-0x00D6E8D4) and another `flush_pending` (0x00D672EC), are not
-found with zlib 1.2.5 or 1.2.7, `MPCore` or `MPCoreNoVFP`. In Dragon Quest Monsters: Joker
-3 the SDK's own zlib is 1.2.7 built with `MPCoreNoVFP`; here the string `1.2.7` is absent
-and there is a `1.2.1` at 0x00E31BC0. Open.
+## zlib 1.2.1 (second copy)
+
+The image has a second zlib, interleaved with 1.2.5 by the name sort, with its own error
+strings (0x00D6D18C-0x00D6E8D4) and version string `1.2.1` (0x00E31BC0). Lead from coddog:
+its functions have the opcodes of the CTR-SDK zlib 1.2.7 of Dragon Quest Monsters: Joker 3
+(`notes/REFERENCES.md`); coddog compares opcodes only, and the `1.2.7` string is absent.
+Sweep of the public zlib 1.2.1 (tag `v1.2.1`, 2026-12-17), 48 functions compiled:
+
+| Build | `--cpu=MPCore` | `--cpu=MPCoreNoVFP` |
+|---|---|---|
+| 4.1 b921 | 20 | 9 |
+| **4.1 b1049** | **22** | 9 |
+
+`deflate_slow` (0x00D65598) excludes b894 and b921, `build_tree` (0x00D61404) the builds
+before b921: b1049, b1440 or b1454 with `MPCore`, as zlib 1.2.5. So this is plain zlib
+1.2.1, not the SDK's 1.2.7. Found: `adler32` 0x00D6122C, `deflate` 0x00D63DB0,
+`deflateEnd` 0x00D643C4, `deflateInit2_` 0x00D6448C, `deflateInit_` 0x00D64708,
+`deflateReset` 0x00D64734, `deflate_fast` 0x00D6486C, `deflate_slow` 0x00D65598,
+`deflate_stored` 0x00D66554, `fill_window` 0x00D66D08, `inflateEnd` 0x00D6E2A8,
+`inflateInit2_` 0x00D6E304, `inflate_table` 0x00D6E908, `_tr_align` 0x00D604B8,
+`_tr_flush_block` 0x00D607B8, `_tr_init` 0x00D60F0C, `_tr_stored_block` 0x00D61058,
+`build_tree` 0x00D61404, `compress_block` 0x00D624B0 (19 of 22 listed by the sweep's
+output). Not named in `symbols.txt`: the two copies define the same names.
 
 ## Game code
 
@@ -68,7 +86,6 @@ small functions can be identical by chance, each one needs a check.
 
 - Which of b921, b1049, b1440, b1454 built the game; whether one build made all of it
   (Joker 3 mixes 4.1 and 5.04).
-- The second deflate / inflate.
 - NEX, PIA, Mobiclip and iWnn: prebuilt, each may have its own build and `--cpu`.
 - Thumb code (327 functions, all in the C library): which flags.
 
@@ -76,6 +93,7 @@ small functions can be identical by chance, each one needs a check.
 
 ```
 python tools/compiler_sweep.py --flags "--c90 --arm --cpu=MPCore --apcs=/interwork --split_sections -O3 -Otime" -I libs/zlib/stub -I libs/zlib libs/zlib/{adler32,crc32,deflate,inflate,inffast,inftrees,trees,zutil}.c
+python tools/compiler_sweep.py --flags "<same>" -I libs/zlib/stub -I <zlib 1.2.1> <zlib 1.2.1>/{adler32,compress,crc32,deflate,infback,inffast,inflate,inftrees,trees,uncompr,zutil}.c
 python tools/compiler_sweep.py --project <BigRed clone>
 ```
 

@@ -211,6 +211,23 @@ split object at the addresses of `symbols.txt`, applies its relocations and comp
 identical, except for what no object holds: 76 bytes of alignment after Thumb functions and the string pool. On the
 first analysis it found six functions with a wrong state or wrong bounds that the normal build did not show.
 
+## Similar functions (coddog)
+
+`python tools/coddog_elf.py` writes `build/eur/coddog/code.o` and its `decomp.yaml`: the
+original `.text`, one symbol per function, and the mapping symbols (`$a`, `$t`, `$d`) of
+the split objects, so that objdiff reads each function in its state and skips its pools.
+`--root <project> --version <v>` does the same for another project with this layout (it
+writes into that project's `build/`, which git ignores). Then, with coddog 0.6.3:
+
+```sh
+cd build/eur/coddog && coddog match fn_00D672EC -t 0.9
+coddog compare2 build/eur/coddog/decomp.yaml eur <other>/decomp.yaml jpn -t 0.98 -m 12 --sort-by vram-addr
+```
+
+coddog 0.6.3 accepts no ARM platform name, so `decomp.yaml` says `psp` and the 327 Thumb
+functions are left out (`--platform n3ds` for a later coddog). The platform only matters
+to a hash that these commands do not use.
+
 ## Changes for this project
 
 On top of the changes dqmj3-decomp made to BigRed's tools (listed in `notes/PROVENANCE.md`):
@@ -222,7 +239,7 @@ On top of the changes dqmj3-decomp made to BigRed's tools (listed in `notes/PROV
   pointers). `no_pointers` keeps every word of the symbol as it is; `function_pointers` only relocates words that are
   the start of a function (`configuration_table`).
 - `tools/ctr/linker.py`: the entry of a Thumb function in the static initializer table keeps its +1.
-- `tools/relink_check.py`, `tools/dti_classes.py`: new.
+- `tools/relink_check.py`, `tools/dti_classes.py`, `tools/coddog_elf.py`: new.
 
 Attribute from dqmj3-decomp: `keep_pool` on a function keeps a trailing LDR-only literal pool in its size
 (`build_tree` of zlib).

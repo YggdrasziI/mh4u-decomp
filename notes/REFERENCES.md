@@ -41,8 +41,12 @@ license; every reuse is logged in `notes/PROVENANCE.md`.
   tools for armcc games: honesty check, twins, small functions written from their
   instructions, vtable-driven headers. Not used yet; its class tools read C++ RTTI, which
   this game does not have.
-- [coddog](https://github.com/ethteck/coddog) (**Apache-2.0**): duplicate functions. Not
-  tried on 3DS code yet.
+- [coddog](https://github.com/ethteck/coddog) (**Apache-2.0 / MIT**): similar functions,
+  in one game or between two. Release 0.6.3 (checked by its SHA-256), run on the ELF that
+  `tools/coddog_elf.py` writes (`notes/BUILD_SYSTEM.md`). It compares opcodes, not
+  registers or constants: a match is a lead. First run (2026-12-17): 2,711 functions of this
+  game have a match of at least 98 % in Dragon Quest Monsters: Joker 3 (469 at 100 %),
+  mostly SDK code; it led to the second zlib (`notes/COMPILER.md`).
 - [ghidra-ctr-loader](https://github.com/Raikaru/ghidra-ctr-loader) (**BSD-3-Clause**): not
   needed, the image is loaded as an ELF (`tools/ghidra_elf.py`).
 - [3DS-Decomp-Pipeline](https://github.com/AlgebraManiacABC/3DS-Decomp-Pipeline): splitter

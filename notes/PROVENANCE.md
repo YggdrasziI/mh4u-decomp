@@ -35,4 +35,4 @@ Git submodule [YggdrasziI/decomp-tools](https://github.com/YggdrasziI/decomp-too
 
 ## Own scripts
 
-`tools/relink_check.py`, `tools/dti_classes.py`.
+`tools/relink_check.py`, `tools/dti_classes.py`, `tools/coddog_elf.py`.
