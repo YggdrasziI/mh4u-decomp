@@ -61,7 +61,7 @@ def main() -> None:
 
     wrong = Counter()
     missing = Counter()
-    padding = 0
+    padding = pooled = 0
     for section in config.sections:
         if section.kind == "bss":
             continue
@@ -70,6 +70,9 @@ def main() -> None:
             if written[i] and out[i] == image.data[i]:
                 continue
             addr = section.address + i - start
+            if not written[i] and config.string_pool_at(addr) is not None:
+                pooled += 1  # a merged pool belongs to no unit (tools/ctr/units.py)
+                continue
             sym = symbols.containing(addr)
             if not written[i] and sym is None and image.data[i] in (0x00, 0xFF):
                 padding += 1  # alignment after a Thumb function: no symbol covers it
@@ -78,7 +81,8 @@ def main() -> None:
             (wrong if written[i] else missing)[name] += 1
 
     total = sum(written)
-    print(f"{total} bytes from split objects, {overlaps} overlapping sections, {padding} bytes of padding")
+    print(f"{total} bytes from split objects, {overlaps} overlapping sections, {padding} bytes of padding, "
+          f"{pooled} bytes of string pools")
     for title, names in (("differ", wrong), ("not in any object", missing)):
         print(f"{sum(names.values())} bytes {title}, in {len(names)} symbols")
         for name, count in list(names.items())[: args.limit]:

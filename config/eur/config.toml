@@ -38,3 +38,13 @@ name = ".bss"
 type = "bss"
 address = 0x01081B84
 size = 0x9B5A4
+
+# String pool: armcc puts strings that data refers to in .conststring (mergeable),
+# which armlink merged into one pool. Evidence in notes/SPLITS.md: no duplicate string,
+# 13,093 of the 13,145 pointers into it follow armlink's choice (tools/ctr/strpool.py).
+
+[[string_pools]]
+section = ".conststring"
+address = 0x00E8079C
+size = 0x3BBDF
+char_size = 1

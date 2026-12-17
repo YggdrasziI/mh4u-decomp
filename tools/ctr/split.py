@@ -457,6 +457,15 @@ class Splitter:
         for addr in range(first, rng.end - 3, 4):
             off = addr - rng.start
             value = struct.unpack_from("<I", data, off)[0]
+            # Integers of a table can have the value of an address. Two attributes of
+            # symbols.txt say what a data symbol holds: `no_pointers`, or only pointers to
+            # functions (`function_pointers`)
+            owner = self.symbols.containing(addr)
+            if owner is not None and "no_pointers" in owner.extra:
+                continue
+            if owner is not None and "function_pointers" in owner.extra:
+                if value & ~1 not in self.function_addrs or not self.text.contains(value):
+                    continue
             literal = self.string_literal_at(value)
             if literal is not None:
                 pool, contents = literal
