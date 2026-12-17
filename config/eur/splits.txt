@@ -4,6 +4,9 @@ game/unit_00140050.cpp:
 game/unit_001609F4.cpp:
 	.text       start:0x001609F4 end:0x00160A44
 
+game/unit_005DDBC4.cpp:
+	.text       start:0x005DDBC4 end:0x005DDBD0
+
 zlib-1.2.1/trees.c:
 	.text       start:0x00D604B8 end:0x00D6122C
 	.text       start:0x00D61404 end:0x00D61C5C

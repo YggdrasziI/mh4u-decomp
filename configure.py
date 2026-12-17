@@ -147,6 +147,7 @@ config.libs = [
         "objects": [
             Object(Matching, "game/unit_00140050.cpp"),
             Object(Matching, "game/unit_001609F4.cpp"),
+            Object(Matching, "game/unit_005DDBC4.cpp"),
         ],
     },
     {
