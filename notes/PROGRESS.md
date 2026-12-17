@@ -16,3 +16,4 @@ Milestones, newest last.
 | 2026-12-17 | zlib 1.2.1, the second copy, linked from source (28 functions and its tables) | 0.45 % | 60 / 40035 |
 | 2026-12-17 | The 991 `getDTI` and 27 functions of the same shape: one written, 1,017 clones (`clone_units.py`) | 0.51 % | 1079 / 40035 |
 | 2026-12-17 | One function per class through the DTI's 6-bit field: one written, 406 clones | 0.67 % | 1486 / 40035 |
+| 2026-12-17 | Two more per-class families through the same table (slot 0x38): two written, 530 clones | 0.82 % | 2018 / 40035 |

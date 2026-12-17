@@ -44,6 +44,18 @@ its two arguments and the class id (`[dti, #0x1C]`). Written as
 Hypothesis, not proven: the field selects an allocator and the function is the class's
 allocation (`operator new`); its name and the roles of the arguments are not known.
 
+Two more families go through the same table and call slot 0x38 of its object with one
+argument (2026-12-17, all in C, templates and clones at 100 %):
+
+- 172 functions (`game/unit_0013FB74.cpp`, `MtGeomAABB`), 166 classes (six have two):
+  slot 0x38 with the function's argument.
+- 360 functions (`game/unit_0014EB1C.cpp`, `nCollision::uPreviewModel`), one per class:
+  first a call with the same argument (125 different callees, each storing a vtable in
+  the object, `fn_009622DC` here), then slot 0x38 with its result.
+
+Hypothesis, not proven: slot 0x38 frees, the first family is the class's `operator
+delete` and the second its deleting destructor (the destructor, then the class's free).
+
 ## `MtDTI` layout (from its constructor)
 
 | Offset | Content |

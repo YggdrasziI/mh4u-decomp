@@ -266,7 +266,9 @@ the `getDTI` template `game/unit_005DDBC4.cpp` gives 1,017 clones, every functio
 `families` finds 1,249 families of 7,065 functions. The 1,017 drafts, one unit per
 function as in the other projects, all matched on the first compile and are linked;
 `configure.py` reads the game units from `splits.txt`. Second template: the largest
-small family (`game/unit_00106518.cpp`, 0x38 bytes) gave its 406 clones, all at 100 %.
+small family (`game/unit_00106518.cpp`, 0x38 bytes) gave its 406 clones, all at 100 %;
+the next two (0x28 and 0x2C bytes) 171 and 359. One of them needed its two calls in the
+original order: a call written as the argument of the other is compiled after it.
 
 ## Changes for this project
 

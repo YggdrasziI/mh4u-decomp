@@ -76,6 +76,8 @@ Not regions, but located: class static initializers 0x00D1D964-0x00D5B2xx; `sead
 | `game/unit_00140050.cpp` | 0x00140050-0x001400A0 | Matching; class unknown, 17 callers |
 | `game/unit_001609F4.cpp` | 0x001609F4-0x00160A44 | Matching; class unknown |
 | `game/unit_005DDBC4.cpp` | 0x005DDBC4-0x005DDBD0 | Matching; `getDTI` of `cArea` (slot 4 of its vtables), the template of `tools/ctr/clone_units.py` |
+| `game/unit_0013FB74.cpp` and 171 clones | 0x28 bytes each | Matching; slot 0x38 of the object of the DTI's 6-bit field (`notes/CLASSES.md`) |
+| `game/unit_0014EB1C.cpp` and 359 clones | 0x2C bytes each | Matching; a call that stores a vtable, then the same slot 0x38 (`notes/CLASSES.md`) |
 | `game/unit_00106518.cpp` and 406 clones | 0x38 bytes each | Matching; one per class, the call through the 6-bit field of the DTI (`notes/CLASSES.md`) |
 | 1,017 more `game/unit_<address>.cpp` | 12 bytes each | Matching; clones of `unit_005DDBC4` written by `clone_units.py`: the other 990 `getDTI` and 27 functions returning the address of another global |
 | `zlib-1.2.1/*.c` (7 files) | 14 `.text` ranges in 0x00D604B8-0x00D8C31C, `.rodata` 0x00E31BC0-0x00E31BC6, 0x00E3B2F4-0x00E3BC12 and 0x00E41028-0x00E43B7C, `.data` 0x01058518-0x01058554 | Matching, all the functions armlink kept |
