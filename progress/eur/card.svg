@@ -8,14 +8,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0.5" y="0.5" width="787" height="297" rx="6"/>
 <text class="t b" x="16" y="34">Monster Hunter 4 Ultimate (eur)</text>
-<text class="m" x="772" y="34" text-anchor="end">commit 4401f4b</text>
+<text class="m" x="772" y="34" text-anchor="end">commit 531b867</text>
 <text class="t" x="16" y="60">Code</text>
 <rect class="track" x="214" y="49" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="49" width="1.5" height="12" rx="2"/>
-<rect class="perfect" x="214" y="49" width="1.5" height="12" rx="2"/>
-<rect class="linked" x="214" y="49" width="1.5" height="12" rx="2"/>
-<text class="t" x="702" y="60" text-anchor="end">68,396 / 13,406,552 bytes</text>
-<text class="m" x="772" y="60" text-anchor="end">0.51 %</text>
+<rect class="fuzzy" x="214" y="49" width="2.0" height="12" rx="2"/>
+<rect class="perfect" x="214" y="49" width="2.0" height="12" rx="2"/>
+<rect class="linked" x="214" y="49" width="2.0" height="12" rx="2"/>
+<text class="t" x="702" y="60" text-anchor="end">89,560 / 13,406,552 bytes</text>
+<text class="m" x="772" y="60" text-anchor="end">0.67 %</text>
 <text class="t" x="16" y="86">Data</text>
 <rect class="track" x="214" y="75" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="75" width="2.4" height="12" rx="2"/>
@@ -25,18 +25,18 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="m" x="772" y="86" text-anchor="end">0.81 %</text>
 <text class="t" x="16" y="112">Functions</text>
 <rect class="track" x="214" y="101" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="101" width="8.1" height="12" rx="2"/>
-<rect class="perfect" x="214" y="101" width="8.1" height="12" rx="2"/>
-<rect class="linked" x="214" y="101" width="8.1" height="12" rx="2"/>
-<text class="t" x="702" y="112" text-anchor="end">1,079 / 40,035</text>
-<text class="m" x="772" y="112" text-anchor="end">2.70 %</text>
+<rect class="fuzzy" x="214" y="101" width="11.1" height="12" rx="2"/>
+<rect class="perfect" x="214" y="101" width="11.1" height="12" rx="2"/>
+<rect class="linked" x="214" y="101" width="11.1" height="12" rx="2"/>
+<text class="t" x="702" y="112" text-anchor="end">1,486 / 40,035</text>
+<text class="m" x="772" y="112" text-anchor="end">3.71 %</text>
 <text class="t b" x="16" y="146">Code by category</text>
 <text class="t" x="16" y="172">Game</text>
 <rect class="track" x="214" y="161" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="161" width="300.0" height="12" rx="2"/>
 <rect class="perfect" x="214" y="161" width="300.0" height="12" rx="2"/>
 <rect class="linked" x="214" y="161" width="300.0" height="12" rx="2"/>
-<text class="t" x="702" y="172" text-anchor="end">8,304 / 8,304 bytes</text>
+<text class="t" x="702" y="172" text-anchor="end">29,468 / 29,468 bytes</text>
 <text class="m" x="772" y="172" text-anchor="end">100.00 %</text>
 <text class="t" x="16" y="198">Runtime and SDK</text>
 <rect class="track" x="214" y="187" width="300" height="12" rx="3"/>
@@ -51,7 +51,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text class="m" x="772" y="224" text-anchor="end">100.00 %</text>
 <text class="t" x="16" y="250">Not attributed yet</text>
 <rect class="track" x="214" y="239" width="300" height="12" rx="3"/>
-<text class="t" x="702" y="250" text-anchor="end">0 / 13,293,836 bytes</text>
+<text class="t" x="702" y="250" text-anchor="end">0 / 13,272,672 bytes</text>
 <text class="m" x="772" y="250" text-anchor="end">0.00 %</text>
 <rect class="linked" x="16" y="270" width="12" height="12" rx="2"/>
 <text class="m" x="34" y="280">linked from source</text>
