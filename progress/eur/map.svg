@@ -9,13 +9,13 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0" y="0" width="1000" height="452" rx="6"/>
 <text class="t b h" x="12" y="26">Monster Hunter 4 Ultimate (eur)</text>
-<text class="m" x="988" y="26" text-anchor="end">commit 2c722fb</text>
+<text class="m" x="988" y="26" text-anchor="end">commit 372e919</text>
 <text class="t b" x="12" y="60">Code</text>
 <rect class="todo" x="150" y="48" width="440" height="14" rx="3"/>
-<rect class="fuzzy" x="150" y="48" width="3.8" height="14" rx="2"/>
-<rect class="perfect" x="150" y="48" width="3.7" height="14" rx="2"/>
-<rect class="linked" x="150" y="48" width="3.7" height="14" rx="2"/>
-<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">0.84 %</tspan> (113,092 / 13,406,552 bytes)</text>
+<rect class="fuzzy" x="150" y="48" width="3.9" height="14" rx="2"/>
+<rect class="perfect" x="150" y="48" width="3.8" height="14" rx="2"/>
+<rect class="linked" x="150" y="48" width="3.8" height="14" rx="2"/>
+<text class="t" x="988" y="60" text-anchor="end"><tspan class="b">0.86 %</tspan> (115,320 / 13,406,552 bytes)</text>
 <text class="t b" x="12" y="86">Data</text>
 <rect class="todo" x="150" y="74" width="440" height="14" rx="3"/>
 <rect class="fuzzy" x="150" y="74" width="3.6" height="14" rx="2"/>
@@ -31,8 +31,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="todo" x="387" y="102" width="12" height="12" rx="2"/>
 <text class="m" x="405" y="112">not matched</text>
 <text class="m" x="988" y="112" text-anchor="end">one cell = 4,096 bytes; percentages and counts: perfect / total</text>
-<text class="t b" x="14.0" y="144">code.bin: 0.84 % (113,092 / 13,406,552 bytes)</text>
-<g><title>Not attributed yet: 0 / 12,379,704 bytes perfect (0.00 %), fuzzy 0.00 %, linked 0.00 %</title>
+<text class="t b" x="14.0" y="144">code.bin: 0.86 % (115,320 / 13,406,552 bytes)</text>
+<g><title>Not attributed yet: 0 / 12,376,112 bytes perfect (0.00 %), fuzzy 0.00 %, linked 0.00 %</title>
 <rect class="todo" x="13.0" y="153.0" width="974.0" height="9.2"/>
 <rect class="todo" x="13.0" y="162.2" width="974.0" height="9.2"/>
 <rect class="todo" x="13.0" y="171.4" width="974.0" height="9.2"/>
@@ -65,9 +65,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="edge" x="12.0" y="152.0" width="976.0" height="260.0"/>
 <text class="t b s l" x="17.0" y="168.0">Not attributed yet</text>
 </g>
-<g><title>Game: 53,000 / 54,996 bytes perfect (96.37 %), fuzzy 99.84 %, linked 96.37 %</title>
-<rect class="linked" x="13.0" y="413.0" width="160.7" height="26.0"/>
-<path class="grid" d="M25.4 413.0v26.0M37.7 413.0v26.0M50.1 413.0v26.0M62.4 413.0v26.0M74.8 413.0v26.0M87.2 413.0v26.0M99.5 413.0v26.0M111.9 413.0v26.0M124.2 413.0v26.0M136.6 413.0v26.0M148.9 413.0v26.0M161.3 413.0v26.0"/>
+<g><title>Game: 55,228 / 58,588 bytes perfect (94.27 %), fuzzy 99.77 %, linked 94.27 %</title>
+<rect class="linked" x="13.0" y="413.0" width="160.7" height="13.0"/>
+<rect class="linked" x="13.0" y="426.0" width="137.7" height="13.0"/>
+<rect class="fuzzy" x="150.7" y="426.0" width="23.0" height="13.0"/>
+<path class="grid" d="M36.0 413.0v13.0M58.9 413.0v13.0M81.9 413.0v13.0M104.8 413.0v13.0M127.8 413.0v13.0M150.7 413.0v13.0M36.0 426.0v13.0M58.9 426.0v13.0M81.9 426.0v13.0M104.8 426.0v13.0M127.8 426.0v13.0M150.7 426.0v13.0M13.0 426.0h160.7"/>
 <rect class="edge" x="12.0" y="412.0" width="162.7" height="28.0"/>
 <text class="t b s l" x="17.0" y="428.0">Game</text>
 </g>
