@@ -31,7 +31,12 @@ from tools.project import (
 # Game versions
 DEFAULT_VERSION = 0
 VERSIONS = [
-    "eur",  # 0: CTR-U-BFGP, update v1.1 (remaster version 1)
+    "eur",  # 0: CTR-U-BFGP, update v1.1 (remaster version 1): the decompiled one
+    # Paused (SPEC.md): built from their split only, no source placed yet
+    "usa",  # 1: CTR-P-BFGE, Monster Hunter 4 Ultimate, cartridge v1.0
+    "jpn",  # 2: CTR-P-BFGJ, Monster Hunter 4G, cartridge Rev 1
+    "kor",  # 3: CTR-P-BFGK, Monster Hunter 4G, cartridge
+    "twn",  # 4: CTR-P-BFGZ, Monster Hunter 4G, cartridge
 ]
 
 parser = argparse.ArgumentParser()
@@ -140,8 +145,13 @@ if args.non_matching:
     cflags_base.append("-DNON_MATCHING")
 config.cflags = cflags_base
 
-# Game units, from config/eur/splits.txt: one per function or group of functions.
-GAME_UNITS = re.findall(r"^(game/\S+):$", Path("config/eur/splits.txt").read_text(encoding="utf-8"), re.M)
+# Units of the version built, from its splits.txt: the game units are all of its game/
+# files (one per function or group of functions), the library objects below only those
+# the version places.
+SPLIT_UNITS = re.findall(
+    r"^(\S+):$", Path(f"config/{config.version}/splits.txt").read_text(encoding="utf-8"), re.M
+)
+GAME_UNITS = [name for name in SPLIT_UNITS if name.startswith("game/")]
 # Game units not at 100 % yet (the gap is noted in TASKS.md)
 GAME_NON_MATCHING: set[str] = set()
 
@@ -208,6 +218,9 @@ config.libs = [
         ],
     },
 ]
+
+for lib in config.libs:
+    lib["objects"] = [obj for obj in lib["objects"] if obj.name in SPLIT_UNITS]
 
 # Categories for progress tracking. Code without a source file is attributed to
 # one of these by the regions in config/<version>/config.toml.

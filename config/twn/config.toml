@@ -1,0 +1,56 @@
+# Monster Hunter 4G (Taiwan), cartridge: product code CTR-P-BFGZ,
+# title ID 0004000000141A00, remaster version 0, internal name "redgiant". Paused: only eur
+# (update v1.1) is decompiled; this version builds from its split (SPEC.md).
+name = "mh4u"
+version = "twn"
+
+# Decompressed ExeFS .code of the cartridge (ctrtool -t exefs --exefsdir=... --decompresscode)
+object = "orig/twn/code.bin"
+hash = "60b5f64d29f7f1a2dad97741a45912b587adb282"
+
+symbols = "config/twn/symbols.txt"
+splits = "config/twn/splits.txt"
+
+# Segment layout from the extended header (exheader.bin, SHA-1
+# 5686e91506d5368817320c605999f212782dde13).
+# The file offset of a section is its address minus the address of .text.
+# .bss follows the data segment directly: 0x00E91000 + 0x1C2410.
+
+[[sections]]
+name = ".text"
+type = "code"
+address = 0x00100000
+size = 0xCBF180
+
+[[sections]]
+name = ".rodata"
+type = "rodata"
+address = 0x00DC0000
+size = 0xD0CF4
+
+[[sections]]
+name = ".data"
+type = "data"
+address = 0x00E91000
+size = 0x1C2410
+
+[[sections]]
+name = ".bss"
+type = "bss"
+address = 0x01053410
+size = 0x8B81C
+
+# String pool: found by the first and last strings of eur's pool (notes/SPLITS.md).
+
+[[string_pools]]
+section = ".conststring"
+address = 0x00E51854
+size = 0x3BADF
+char_size = 1
+
+# Static initializer table: 933 words at the end of .rodata, each the offset from the
+# word to a function of .text, as in eur.
+
+[init_array]
+address = 0x00E8FE60
+size = 0xE94

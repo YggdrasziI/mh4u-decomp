@@ -203,6 +203,26 @@ name, with its size. Data inside ranges that a unit claims in `splits.txt` is ne
 to `fn_` symbols are lost: prefer a new entry to a correction when the evidence allows it. Do not run the analysis
 again without `--regenerate` either: it cuts some C library functions again (40,094 functions instead of 40,034).
 
+### Other versions
+
+`usa`, `jpn`, `kor` and `twn` (paused, `SPEC.md`) were bootstrapped the same way, without
+hand corrections:
+
+```sh
+python tools/ctr/analyze.py config/<v>/config.toml
+python tools/dti_classes.py --version <v> --entries build/entries_<v>.txt
+python tools/ctr/analyze.py config/<v>/config.toml --regenerate --entries build/entries_<v>.txt
+python tools/port_functions.py <v>
+```
+
+`dti_classes.py` knows the `MtDTI` constructor of each version (found by eur's bytes).
+`port_functions.py` puts eur's hand-corrected C library functions where their bytes are,
+calls and pool addresses left out: the analysis cuts the same Thumb functions into pieces
+in every version (327 placed in `usa`, 301 in `jpn` and `twn`, 298 in `kor`; the others
+are under 8 bytes or found at more than one place). Each version then builds and passes
+`relink_check.py`. `configure.py --version <v>` builds only the units of that version's
+`splits.txt`: the other versions have none yet.
+
 ## Checking the split
 
 `link.py` copies from the original image whatever no source claims, so `build/eur/code.bin: OK` says nothing about

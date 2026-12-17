@@ -9,11 +9,18 @@ Bros. 2), see `notes/BUILD_SYSTEM.md`.
 This repository does **not** contain any game assets, code or assembly. An existing copy
 of the game is required. It is not a port.
 
-It builds the following version:
+Supported versions (the decompressed `code.bin` is the only input; the build rebuilds it):
 
-Name | Description | SHA-1 of the decompressed `code.bin`
----- | ----------- | ------------------------------------
-eur  | Europe, update v1.1, `CTR-U-BFGP` | `0a927cb1a59d90c8c806fed091b3755cd518b3f8`
+Version | Release | SHA-1 of the decompressed `code.bin`
+------- | ------- | ------------------------------------
+eur | Monster Hunter 4 Ultimate (Europe), update v1.1, `CTR-U-BFGP` | `0a927cb1a59d90c8c806fed091b3755cd518b3f8`
+usa | Monster Hunter 4 Ultimate (USA), cartridge v1.0, `CTR-P-BFGE` | `6fac6b17f64e453a1c70b5727787fd1618119917`
+jpn | Monster Hunter 4G (Japan), cartridge Rev 1, `CTR-P-BFGJ` | `9730afa14c1ebeb70d3321241d2f59454dc25eda`
+kor | Monster Hunter 4G (Korea), cartridge, `CTR-P-BFGK` | `b1ea23e6b2a7c1bb5b26fe1f7d42eff187490260`
+twn | Monster Hunter 4G (Taiwan), cartridge, `CTR-P-BFGZ` | `60b5f64d29f7f1a2dad97741a45912b587adb282`
+
+The decompilation works on `eur`. The other versions are paused: each builds from its
+own split, with no source yet (`SPEC.md`).
 
 Progress
 ========
@@ -21,6 +28,10 @@ Progress
 | Release | Product code | Progress |
 |---|---|---|
 | Monster Hunter 4 Ultimate (Europe), update v1.1 | `CTR-U-BFGP` | [![Fuzzy](progress/eur/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/eur/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/eur/linked.svg)](notes/PROGRESS.md) |
+| Monster Hunter 4 Ultimate (USA), cartridge v1.0 | `CTR-P-BFGE` | paused, builds from its split |
+| Monster Hunter 4G (Japan), cartridge Rev 1 | `CTR-P-BFGJ` | paused, builds from its split |
+| Monster Hunter 4G (Korea) | `CTR-P-BFGK` | paused, builds from its split |
+| Monster Hunter 4G (Taiwan) | `CTR-P-BFGZ` | paused, builds from its split |
 
 [![Progress map](progress/eur/map.svg)](notes/PROGRESS.md)
 
@@ -64,10 +75,18 @@ Building
 
    and copy `extract/eur/exefs/code.bin` to `orig/eur/code.bin` (16,261,120 bytes, SHA-1
    above). The code on the cartridge is version 1.0, a different build.
+
+   The other versions come from a decrypted cartridge dump (`.3ds`):
+
+   ```
+   ctrtool --exefsdir=extract/<version>/exefs --decompresscode <game>.3ds
+   ```
+
+   and `extract/<version>/exefs/code.bin` goes to `orig/<version>/code.bin`.
 3. Run:
 
    ```
-   python configure.py
+   python configure.py [--version <version>]
    ninja
    ```
 

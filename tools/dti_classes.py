@@ -30,7 +30,12 @@ from ctr.image import Image, VersionConfig
 from ctr.symbols import SymbolTable
 
 ROOT = Path(__file__).resolve().parent.parent
-DTI_CONSTRUCTOR = 0x005BFABC
+# The MtDTI constructor of each version. The other versions' were found by the bytes of
+# eur's, with the offsets of b/bl left out: one place each, 67 of 70 words the same
+# (the other three are its literal pool).
+DTI_CONSTRUCTORS = {"eur": 0x005BFABC, "usa": 0x005BF96C, "jpn": 0x005975A0, "twn": 0x005975A0,
+                    "kor": 0x005AB9BC}
+DTI_CONSTRUCTOR = DTI_CONSTRUCTORS["eur"]
 GETDTI_SLOT = 4
 
 
@@ -142,6 +147,8 @@ def main() -> None:
     parser.add_argument("names", nargs="*")
     args = parser.parse_args()
 
+    global DTI_CONSTRUCTOR
+    DTI_CONSTRUCTOR = DTI_CONSTRUCTORS[args.version]
     config = VersionConfig(ROOT / "config" / args.version / "config.toml")
     image = Image.load(config)
     classes = read_classes(image, SymbolTable.load(config.symbols_path))

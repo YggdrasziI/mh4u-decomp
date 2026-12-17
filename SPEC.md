@@ -33,16 +33,40 @@ the `.cia` or `.cci` itself.
 
 The update's plain region lists what was linked: `CTR_SDK-9_11_0_200_none`,
 `Mobiclip` (Moflex demuxer, decoders, 2.0.0), `NEX_3_6_1`, `NEX_MM_3_6_1`, `PIA_3_9_1`,
-`Ir`, `iWnn_OM_1_6_0` (Omron's text input). Also in the image: zlib 1.2.5, a second
-deflate / inflate not identified yet, and Nintendo's `sead` (`notes/COMPILER.md`). The
+`Ir`, `iWnn_OM_1_6_0` (Omron's text input). Also in the image: zlib 1.2.5 and 1.2.1,
+and Nintendo's `sead` (`notes/COMPILER.md`). The
 game's engine is Capcom's MT Framework: 993 classes register themselves by name
 (`notes/CLASSES.md`).
 
 ## Other versions
 
-| Release | `code.bin` SHA-1 | Status |
-|---|---|---|
-| Europe, cartridge v1.0 | `af19fba3a7e5150b55edfd2e2675dc24bfcabc06` (same size, other contents) | not set up |
+Supported since 2026-12-17 and paused: only `eur` is decompiled. Each of these builds from
+its own split (`build\<v>\code.bin: OK`, `split objects: OK`, in CI too), with no source:
+its `symbols.txt` comes from the analysis, the DTI entries (`tools/dti_classes.py`, its
+`MtDTI` constructor found by eur's bytes) and eur's C library functions carried over by
+`tools/port_functions.py` (`notes/BUILD_SYSTEM.md`). Their names are those of the analysis;
+no hand correction was made. The cartridges are version 1.0: no update of these
+releases is available to the project.
+
+| Version | Release | `code.bin` SHA-1 | Status |
+|---|---|---|---|
+| `usa` | Monster Hunter 4 Ultimate (USA), cartridge v1.0, `CTR-P-BFGE`, title ID `0004000000126300` | `6fac6b17f64e453a1c70b5727787fd1618119917` (16,261,120 bytes) | paused: builds from its split |
+| `jpn` | Monster Hunter 4G (Japan), cartridge Rev 1, `CTR-P-BFGJ`, title ID `000400000011D700` | `9730afa14c1ebeb70d3321241d2f59454dc25eda` (16,072,704 bytes) | paused: builds from its split |
+| `kor` | Monster Hunter 4G (Korea), cartridge, `CTR-P-BFGK`, title ID `0004000000153200` | `b1ea23e6b2a7c1bb5b26fe1f7d42eff187490260` (16,019,456 bytes) | paused: builds from its split |
+| `twn` | Monster Hunter 4G (Taiwan), cartridge, `CTR-P-BFGZ`, title ID `0004000000141A00` | `60b5f64d29f7f1a2dad97741a45912b587adb282` (16,072,704 bytes) | paused: builds from its split |
+| - | Monster Hunter 4 Ultimate (Europe), cartridge v1.0 | `af19fba3a7e5150b55edfd2e2675dc24bfcabc06` (same size, other contents) | not set up |
+
+Segments (exheader) and tables:
+
+| Version | `.text` | `.rodata` | `.data` | `.bss` | `.conststring` | `.init_array` | Functions |
+|---|---|---|---|---|---|---|---|
+| `usa` | 0x00100000, 0xCEC0C4 | 0x00DED000, 0xD2D60 | 0x00EC0000, 0x1C1B7C | 0x9B5AC | 0x00E8076C, 0x3BBDF | 0x00EBEE78, 954 words | 40,041 |
+| `jpn` | 0x00100000, 0xCBF178 | 0x00DC0000, 0xD0CF4 | 0x00E91000, 0x1C2410 | 0x8B81C | 0x00E51854, 0x3BADF | 0x00E8FE60, 933 words | 38,922 |
+| `kor` | 0x00100000, 0xCD0D4C | 0x00DD1000, 0xB32B8 | 0x00E85000, 0x1C17E8 | 0x7EAE4 | 0x00E451C4, 0x3BD4E | 0x00E83400, 942 words | 39,468 |
+| `twn` | 0x00100000, 0xCBF180 | 0x00DC0000, 0xD0CF4 | 0x00E91000, 0x1C2410 | 0x8B81C | 0x00E51854, 0x3BADF | 0x00E8FE60, 933 words | 38,925 |
+
+The string pool is found by the first and last strings of eur's pool, the initializer
+table by its words back from the end of `.rodata` (each the offset to a function).
 
 ## Toolchain
 

@@ -46,7 +46,8 @@ Git submodule [YggdrasziI/decomp-tools](https://github.com/YggdrasziI/decomp-too
 
 ## Own scripts
 
-`tools/ctr/relink_check.py`, `tools/dti_classes.py`, `tools/ctr/coddog_elf.py`.
+`tools/ctr/relink_check.py`, `tools/dti_classes.py`, `tools/ctr/coddog_elf.py`,
+`tools/port_functions.py`.
 
 `tools/ctr/clone_units.py`: after `clone_units.py` of the owner's wii-decomp-tools
 (**CC0-1.0**), commit `86c6beb`: the same commands and pairing; the functions are read
