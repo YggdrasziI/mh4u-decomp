@@ -243,7 +243,9 @@ and nothing finished yet: what to write first.
 A clone is a candidate: same bytes do not prove the same types. First run (2026-12-17):
 the `getDTI` template `game/unit_005DDBC4.cpp` gives 1,017 clones, every function
 `ldr r0, =<symbol>; bx lr` (`getDTI` and other functions returning a global's address);
-`families` finds 1,249 families of 7,065 functions.
+`families` finds 1,249 families of 7,065 functions. The 1,017 drafts, one unit per
+function as in the other projects, all matched on the first compile and are linked;
+`configure.py` reads the game units from `splits.txt`.
 
 ## Changes for this project
 

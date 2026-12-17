@@ -13,6 +13,7 @@
 ###
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -139,15 +140,20 @@ if args.non_matching:
     cflags_base.append("-DNON_MATCHING")
 config.cflags = cflags_base
 
+# Game units, from config/eur/splits.txt: one per function or group of functions.
+GAME_UNITS = re.findall(r"^(game/\S+):$", Path("config/eur/splits.txt").read_text(encoding="utf-8"), re.M)
+# Game units not at 100 % yet (the gap is noted in TASKS.md)
+GAME_NON_MATCHING: set[str] = set()
+
 config.libs = [
     {
         "lib": "game",
         "cflags": cflags_base,
         "progress_category": "game",
+        # Every game/ file of splits.txt, Matching unless listed in GAME_NON_MATCHING
         "objects": [
-            Object(Matching, "game/unit_00140050.cpp"),
-            Object(Matching, "game/unit_001609F4.cpp"),
-            Object(Matching, "game/unit_005DDBC4.cpp"),
+            Object(NonMatching if name in GAME_NON_MATCHING else Matching, name)
+            for name in GAME_UNITS
         ],
     },
     {

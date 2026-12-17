@@ -30,6 +30,7 @@ are zero for 809 of them. A slot is 0 where armlink removed the function.
 991 functions are slot 4 of a registered class's vtable. In C, one is
 `extern "C" void* fn_<addr>() { return lbl_<dti>; }` (`game/unit_005DDBC4.cpp`, `cArea`):
 the name `getDTI` says what the function does, it is not a name read in the image.
+All 991 are in C (2026-12-17): the other 990 are clones of that unit (`tools/ctr/clone_units.py`).
 
 ## `MtDTI` layout (from its constructor)
 

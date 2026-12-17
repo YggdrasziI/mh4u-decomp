@@ -1,0 +1,12 @@
+// Unit 0x00CF9C5C-0x00CF9C68 (.text). Draft from src/game/unit_005DDBC4.cpp:
+// same bytes with other symbols.
+// Hypothesis: the types of the template are not known to be those of this function.
+// Flags: those of the template's library in configure.py.
+
+#include "types.h"
+
+extern u8 lbl_01081BC4[];
+
+extern "C" void* fn_00CF9C5C() {
+    return lbl_01081BC4;
+}
