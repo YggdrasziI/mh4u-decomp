@@ -1,0 +1,40 @@
+# Monster Hunter 4 Ultimate (Europe), update v1.1: product code CTR-U-BFGP,
+# title ID 0004000E00126100, remaster version 1, internal name "redgiant".
+name = "mh4u"
+version = "eur"
+
+# Decompressed ExeFS .code of the update (ctrtool --exefsdir=... --decompresscode)
+object = "orig/eur/code.bin"
+hash = "0a927cb1a59d90c8c806fed091b3755cd518b3f8"
+
+symbols = "config/eur/symbols.txt"
+splits = "config/eur/splits.txt"
+
+# Segment layout from the extended header of the update (exheader.bin, SHA-1
+# c5147370ba64a1e85c14491090e42203b98102be).
+# The file offset of a section is its address minus the address of .text.
+# .bss follows the data segment directly: 0x00EC0000 + 0x1C1B84.
+
+[[sections]]
+name = ".text"
+type = "code"
+address = 0x00100000
+size = 0xCEC784
+
+[[sections]]
+name = ".rodata"
+type = "rodata"
+address = 0x00DED000
+size = 0xD2D90
+
+[[sections]]
+name = ".data"
+type = "data"
+address = 0x00EC0000
+size = 0x1C1B84
+
+[[sections]]
+name = ".bss"
+type = "bss"
+address = 0x01081B84
+size = 0x9B5A4
