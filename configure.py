@@ -152,7 +152,7 @@ config.libs = [
     {
         # zlib 1.2.5 (zlib license, libs/zlib/README): 24 functions found byte for byte with
         # builds 1049, 1440 and 1454 and --cpu=MPCore (notes/COMPILER.md). libs/zlib/stub has
-        # the headers armcc lacks. The image holds a second deflate / inflate, not identified.
+        # the headers armcc lacks. The image holds zlib 1.2.1 too (below).
         "lib": "zlib",
         "src_dir": "libs",
         "armcc_version": "4.1/b1049",
@@ -173,6 +173,31 @@ config.libs = [
             for name in (
                 "adler32", "crc32", "deflate", "inffast", "inflate", "inftrees", "trees", "zutil",
             )
+        ],
+    },
+    {
+        # zlib 1.2.1 (zlib license, libs/zlib-1.2.1/README), the second copy: same build and
+        # --cpu as 1.2.5 (notes/COMPILER.md). Both copies define the same names, so this one
+        # is compiled under the analysis names of symbols.txt (libs/zlib-1.2.1/stub/names.h).
+        "lib": "zlib-1.2.1",
+        "src_dir": "libs",
+        "armcc_version": "4.1/b1049",
+        "cflags": [
+            "--c90",
+            "--arm",
+            "--cpu=MPCore",
+            "--apcs=/interwork",
+            "--split_sections",
+            "-O3",
+            "-Otime",
+            "--no_dep_name",
+            "-Ilibs/zlib/stub",
+            "--preinclude=libs/zlib-1.2.1/stub/names.h",
+        ],
+        "progress_category": "lib",
+        "objects": [
+            Object(Matching, f"zlib-1.2.1/{name}.c")
+            for name in ("adler32", "crc32", "deflate", "inflate", "inftrees", "trees", "zutil")
         ],
     },
 ]

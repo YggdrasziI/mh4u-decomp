@@ -4,34 +4,17 @@ game/unit_00140050.cpp:
 game/unit_001609F4.cpp:
 	.text       start:0x001609F4 end:0x00160A44
 
-zlib/adler32.c:
-	.text       start:0x00D83CE8 end:0x00D84098
+zlib-1.2.1/trees.c:
+	.text       start:0x00D604B8 end:0x00D6122C
+	.text       start:0x00D61404 end:0x00D61C5C
+	.text       start:0x00D624B0 end:0x00D6290C
+	.text       start:0x00D88400 end:0x00D88510
+	.text       start:0x00D88620 end:0x00D88B88
+	.rodata     start:0x00E43124 end:0x00E43B54
+	.data       start:0x01058518 end:0x01058554
 
-zlib/crc32.c:
-	.text       start:0x00D637F8 end:0x00D63DB0
-	.text       start:0x00D84098 end:0x00D84570
-	.rodata     start:0x00E520F0 end:0x00E540F0
-
-zlib/deflate.c:
-	.text       start:0x00D64F98 end:0x00D65598
-	.text       start:0x00D65E04 end:0x00D66554
-	.text       start:0x00D666EC end:0x00D66884
-	.text       start:0x00D66FAC end:0x00D672EC
-	.text       start:0x00D67374 end:0x00D673FC
-	.text       start:0x00D84570 end:0x00D85A94
-	.rodata     start:0x00E4B180 end:0x00E4B1F8
-
-zlib/inffast.c:
-	.text       start:0x00D8766C end:0x00D87DD4
-
-zlib/inflate.c:
-	.text       start:0x00D85A94 end:0x00D8766C
-	.text       start:0x00D8B98C end:0x00D8BAB4
-	.rodata     start:0x00E4B1F8 end:0x00E4BA9E
-
-zlib/inftrees.c:
-	.text       start:0x00D87DD4 end:0x00D883E8
-	.rodata     start:0x00E540F0 end:0x00E541EC
+zlib-1.2.1/adler32.c:
+	.text       start:0x00D6122C end:0x00D61404
 
 zlib/trees.c:
 	.text       start:0x00D61C5C end:0x00D624B0
@@ -42,6 +25,62 @@ zlib/trees.c:
 	.rodata     start:0x00E541EC end:0x00E54C1C
 	.data       start:0x01081900 end:0x0108193C
 
+zlib-1.2.1/crc32.c:
+	.text       start:0x00D62D68 end:0x00D637F8
+	.rodata     start:0x00E41028 end:0x00E43028
+
+zlib/crc32.c:
+	.text       start:0x00D637F8 end:0x00D63DB0
+	.text       start:0x00D84098 end:0x00D84570
+	.rodata     start:0x00E520F0 end:0x00E540F0
+
+zlib-1.2.1/deflate.c:
+	.text       start:0x00D63DB0 end:0x00D64F98
+	.text       start:0x00D65598 end:0x00D65E04
+	.text       start:0x00D66554 end:0x00D666EC
+	.text       start:0x00D66D08 end:0x00D66FAC
+	.text       start:0x00D672EC end:0x00D67374
+	.rodata     start:0x00E31BC0 end:0x00E31BC6
+	.rodata     start:0x00E3B2F4 end:0x00E3B36C
+
+zlib/deflate.c:
+	.text       start:0x00D64F98 end:0x00D65598
+	.text       start:0x00D65E04 end:0x00D66554
+	.text       start:0x00D666EC end:0x00D66884
+	.text       start:0x00D66FAC end:0x00D672EC
+	.text       start:0x00D67374 end:0x00D673FC
+	.text       start:0x00D84570 end:0x00D85A94
+	.rodata     start:0x00E4B180 end:0x00E4B1F8
+
+zlib-1.2.1/inflate.c:
+	.text       start:0x00D6CC08 end:0x00D6E2F4
+	.text       start:0x00D6E304 end:0x00D6E448
+	.text       start:0x00D8B864 end:0x00D8B98C
+	.rodata     start:0x00E3B36C end:0x00E3BC12
+
+zlib-1.2.1/inftrees.c:
+	.text       start:0x00D6E908 end:0x00D6EE98
+	.rodata     start:0x00E43028 end:0x00E43124
+
+zlib/adler32.c:
+	.text       start:0x00D83CE8 end:0x00D84098
+
+zlib/inflate.c:
+	.text       start:0x00D85A94 end:0x00D8766C
+	.text       start:0x00D8B98C end:0x00D8BAB4
+	.rodata     start:0x00E4B1F8 end:0x00E4BA9E
+
+zlib/inffast.c:
+	.text       start:0x00D8766C end:0x00D87DD4
+
+zlib/inftrees.c:
+	.text       start:0x00D87DD4 end:0x00D883E8
+	.rodata     start:0x00E540F0 end:0x00E541EC
+
 zlib/zutil.c:
 	.text       start:0x00D883E8 end:0x00D88400
 	.rodata     start:0x00E54C1C end:0x00E54C44
+
+zlib-1.2.1/zutil.c:
+	.text       start:0x00D8C304 end:0x00D8C31C
+	.rodata     start:0x00E43B54 end:0x00E43B7C

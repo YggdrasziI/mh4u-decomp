@@ -12,7 +12,7 @@ one address of `.text`.
 | Code | Compiler | Status |
 |---|---|---|
 | zlib 1.2.5 | 4.1 b1049, b1440 or b1454, `--c90 --cpu=MPCore -O3 -Otime` | proven, linked; the three builds are not told apart |
-| zlib 1.2.1 (second copy) | the same | proven by 22 functions, not linked |
+| zlib 1.2.1 (second copy) | the same | proven, linked (28 functions and the tables) |
 | Game | 4.1, b713 or later; not 4.0, 4.1 b561 or 5.04 b82 | two functions only |
 | `sead`, SDK parts shared with New Super Mario Bros. 2 | 4.1, b713 or later | proven for the functions found |
 
@@ -59,8 +59,20 @@ before b921: b1049, b1440 or b1454 with `MPCore`, as zlib 1.2.5. So this is plai
 `deflate_stored` 0x00D66554, `fill_window` 0x00D66D08, `inflateEnd` 0x00D6E2A8,
 `inflateInit2_` 0x00D6E304, `inflate_table` 0x00D6E908, `_tr_align` 0x00D604B8,
 `_tr_flush_block` 0x00D607B8, `_tr_init` 0x00D60F0C, `_tr_stored_block` 0x00D61058,
-`build_tree` 0x00D61404, `compress_block` 0x00D624B0 (19 of 22 listed by the sweep's
-output). Not named in `symbols.txt`: the two copies define the same names.
+`build_tree` 0x00D61404, `compress_block` 0x00D624B0, and the functions both versions
+share, which the sweep finds at two addresses (`crc32` 0x00D62D68, `crc32_big` 0x00D63240,
+`flush_pending` 0x00D672EC, `zcalloc` 0x00D8C304, `zcfree` 0x00D8C30C).
+
+Linked from the unaltered source (2026-12-17, `libs/zlib-1.2.1/`): 7 units, 28 functions
+and every table, all at 100 %. coddog placed the functions the exact sweep does not tell
+apart (`inflate` 0x00D6CC08, `scan_tree` 0x00D88400, `send_tree` 0x00D88620,
+`updatewindow` 0x00D8B864: each next to its 1.2.5 namesake, the name sort puts them side
+by side); the allocators come from the literal pools of `deflateInit2_` and
+`inflateInit2_`. Both copies define the same names, so this one is compiled under the
+analysis names (`--preinclude` of `libs/zlib-1.2.1/stub/names.h`). Not in this copy:
+`inflateInit_` (dropped by the original link), `inflateReset` (inlined in
+`inflateInit2_`), and `inflate_fast`: `inflate` calls `fn_00D6E448` (0x4C0 bytes), which
+is not the 1.2.1 `inflate_fast` (0x750 bytes); open.
 
 ## Game code
 

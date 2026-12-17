@@ -28,6 +28,14 @@ Adler, **zlib license** (`libs/zlib/README`, `LICENSES/Zlib-zlib.txt`). The libr
 without the `gz*` ones, unaltered, copied from dqmj3-decomp. `libs/zlib/stub/` holds our own
 empty headers for what armcc lacks.
 
+## zlib 1.2.1 (`libs/zlib-1.2.1/`)
+
+Source: [madler/zlib](https://github.com/madler/zlib) tag `v1.2.1`, commit
+`1d3da3b28c2c6b5f4740c8cd40894cdcb9ca5baf`, Copyright (C) 1995-2003 Jean-loup Gailly and Mark
+Adler, **zlib license** (notice in `libs/zlib-1.2.1/README`). The library files without
+`gz*`, `compress`, `uncompr`, `infback` and the ports, unaltered; owner's approval
+2026-12-17. `libs/zlib-1.2.1/stub/names.h` is our own file.
+
 ## Shared tools (`tools/common/`)
 
 Git submodule [YggdrasziI/decomp-tools](https://github.com/YggdrasziI/decomp-tools)

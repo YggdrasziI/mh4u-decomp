@@ -75,4 +75,5 @@ Not regions, but located: class static initializers 0x00D1D964-0x00D5B2xx; `sead
 |---|---|---|
 | `game/unit_00140050.cpp` | 0x00140050-0x001400A0 | Matching; class unknown, 17 callers |
 | `game/unit_001609F4.cpp` | 0x001609F4-0x00160A44 | Matching; class unknown |
+| `zlib-1.2.1/*.c` (7 files) | 15 `.text` ranges in 0x00D604B8-0x00D8C31C, `.rodata` 0x00E31BC0-0x00E31BC6, 0x00E3B2F4-0x00E3BC12 and 0x00E41028-0x00E43B7C, `.data` 0x01058518-0x01058554 | Matching, all the functions armlink kept |
 | `zlib/*.c` (8 files) | 18 `.text` ranges in 0x00D61C5C-0x00D8BAB4, `.rodata` 0x00E4B180-0x00E4BA9E and 0x00E520F0-0x00E54C44, `.data` 0x01081900-0x0108193C | Matching, all the functions armlink kept |
