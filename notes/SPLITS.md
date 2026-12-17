@@ -47,8 +47,8 @@ source file has many ranges. A unit takes the functions of one class, or one fun
 - Fixed by hand (2026-12-17), each bound proven by a walk of its control flow (no branch
   leaves the function; only `nop` fill that is branched over is not reached): the Thumb
   functions 0x00102C04 (size 0xC8), 0x00102CCC, 0x00102CE4, 0x00102D18, 0x00102D3A,
-  0x002FCD84, 0x002FCE80 and 0x002FE43C had been cut into 23 pieces, five of them marked
-  ARM with a size that is not a multiple of 4. `tools/relink_check.py` now reports that.
+  0x002FCD84, 0x002FCE80 and 0x002FE43C had wrong bounds (15 false starts
+  removed); five pieces were marked ARM with a size or address that is not a multiple of 4. `tools/relink_check.py` now reports that.
 - `__aeabi_memclr` (0x0010B91C) is one instruction that falls into `fn_0010B920`.
 
 ## Regions (`[[regions]]` of `config.toml`)

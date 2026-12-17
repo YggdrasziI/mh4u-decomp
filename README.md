@@ -15,6 +15,13 @@ Name | Description | SHA-1 of the decompressed `code.bin`
 ---- | ----------- | ------------------------------------
 eur  | Europe, update v1.1, `CTR-U-BFGP` | `0a927cb1a59d90c8c806fed091b3755cd518b3f8`
 
+Progress
+========
+
+[![Fuzzy](progress/eur/fuzzy.svg)](notes/PROGRESS.md) [![Perfect](progress/eur/perfect.svg)](notes/PROGRESS.md) [![Linked](progress/eur/linked.svg)](notes/PROGRESS.md)
+
+[![Progress card](progress/eur/card.svg)](notes/PROGRESS.md)
+
 Dependencies
 ============
 
