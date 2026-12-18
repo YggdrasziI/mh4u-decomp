@@ -6,7 +6,7 @@
 // Takes an array of 8-byte elements, its count and a third word; returns an array pointer.
 extern "C" void* fn_005E29DC(void* data, s32 count, u32 arg2);
 // Copies arg2 bytes from src to dst.
-extern "C" void fn_0010ED68(void* dst, void* src, u32 size);
+extern "C" void __aeabi_memcpy4(void* dst, void* src, u32 size);
 
 struct UnkEntry {
     u8 unk00[0x8];
@@ -20,7 +20,7 @@ extern "C" s32 fn_005DEAF0(u8* self) {
         UnkEntry* e = ((UnkEntry**)(self + 0x66EC))[i];
         void* r = fn_005E29DC(e->data, e->count, *(u32*)(self + 0x44));
         if (e->data != r) {
-            fn_0010ED68(e->data, r, e->count << 3);
+            __aeabi_memcpy4(e->data, r, e->count << 3);
         }
     }
     *(void**)(self + 0x34) = fn_005E29DC(*(void**)(self + 0x34), *(s32*)(self + 0x38), *(u32*)(self + 0x44));

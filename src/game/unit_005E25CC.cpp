@@ -14,7 +14,7 @@ extern u32 lbl_0104DF90;
 extern const u8 lbl_00E395C4[];
 extern const u8 lbl_00E39820[];
 
-extern "C" void fn_002FF080(void* arg0, u32 arg1);
+extern "C" void __aeabi_memclr4(void* arg0, u32 arg1);
 
 struct UnkEntry {
     void* unk0;
@@ -23,7 +23,7 @@ struct UnkEntry {
 
 struct Vec2 { float x, y; };
 
-// The 0xF0-byte block at 0x120, cleared by fn_002FF080 (size argument) then set up.
+// The 0xF0-byte block at 0x120, cleared by __aeabi_memclr4 (size argument) then set up.
 struct UnkSub {
     u8 pad0[0x8];
     u32 unk8;
@@ -62,7 +62,7 @@ struct Unk {
 
 extern "C" void fn_005E25CC(Unk* self) {
     u32 i;
-    fn_002FF080(&self->unk120, sizeof(UnkSub));
+    __aeabi_memclr4(&self->unk120, sizeof(UnkSub));
     for (i = 0; i < self->unk4; i++) {
         self->unk210[i] = self->unk10[i].unk0;
     }

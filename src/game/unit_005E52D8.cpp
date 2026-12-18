@@ -11,7 +11,7 @@ extern void* lbl_010572CC;
 
 // Reserves size bytes, writes the size reserved to *out and returns the start (0 if none).
 extern "C" u8* fn_00BF8914(void* heap, u32 size, u32* out);
-extern "C" void fn_0010ED68(void* dst, void* src, u32 size);
+extern "C" void __aeabi_memcpy4(void* dst, void* src, u32 size);
 extern "C" void fn_005E023C(void* self, int full);
 
 struct UnkRecord {
@@ -79,7 +79,7 @@ extern "C" void fn_005E52D8(UnkObj* self, int full) {
     u32 n = self->count - m->unk4;
     self->unk3C -= n;
     UnkEntry* dst = &entries[self->unk3C];
-    fn_0010ED68(dst, &entries[m->unk4], n * 8);
+    __aeabi_memcpy4(dst, &entries[m->unk4], n * 8);
     self->count = m->unk4;
     UnkRecord* rec = (UnkRecord*)alloc(self, 0x10);
     rec->type = 6;

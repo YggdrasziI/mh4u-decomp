@@ -14,7 +14,7 @@ struct UnkKey {
 
 extern const UnkKey lbl_00E39488[8];
 
-extern "C" void fn_0010ED68(void* dst, void* src, u32 size);
+extern "C" void __aeabi_memcpy4(void* dst, void* src, u32 size);
 
 // One record of the array at 0x1210, 0x10F0 bytes each.
 struct UnkEntry {
@@ -36,9 +36,9 @@ struct Unk005E26F0 {
 
 extern "C" void fn_005E26F0(Unk005E26F0* self, int full) {
     if (full) {
-        fn_0010ED68(&self->unk1210[self->unk66E8], self->unk120, 0xF0 + self->unk4 * 4);
+        __aeabi_memcpy4(&self->unk1210[self->unk66E8], self->unk120, 0xF0 + self->unk4 * 4);
     } else {
-        fn_0010ED68(&self->unk1210[self->unk66E8], self->unk120, 0xF0);
+        __aeabi_memcpy4(&self->unk1210[self->unk66E8], self->unk120, 0xF0);
         for (int i = 0; i < 8; i++) {
             self->unk1210[self->unk66E8].unkD0[i] = self->unk210[lbl_00E39488[i].index];
         }

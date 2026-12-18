@@ -42,7 +42,7 @@ struct UnkObj {
     UnkSub unk5C;
 };
 
-extern "C" void fn_002FF080(void* arg0, u32 arg1);
+extern "C" void __aeabi_memclr4(void* arg0, u32 arg1);
 
 inline s32 sumEntries(const UnkEntry* e, int n) {
     s32 sum = 0;
@@ -54,7 +54,7 @@ inline s32 sumEntries(const UnkEntry* e, int n) {
 
 inline void setup(UnkObj* self, UnkEntry* entries, u32 arg2, UnkDesc* desc) {
     UnkSub* sub = &self->unk5C;
-    fn_002FF080(&self->unk5C, sizeof(UnkSub));
+    __aeabi_memclr4(&self->unk5C, sizeof(UnkSub));
     sub->unk38 = *(u32*)&desc->unk00;
     sub->unk3C = desc->unk04;
     sub->unk40 = desc->unk08;

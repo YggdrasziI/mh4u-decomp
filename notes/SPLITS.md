@@ -77,7 +77,7 @@ functions of DQMJ3 that coddog pairs with it lie after DQMJ3's zlib too
 | Range | Content | Evidence |
 |---|---|---|
 | 0x00100000-0x00104604 | C library and start-up | `__ctr_start`; 198 of the 327 Thumb functions; ends after the last of them |
-| 0x002FCD84-0x003038D0 | C library, second part | the other 129 Thumb functions; `malloc` 0x002FD638, `free` 0x002FF1D4, `__aeabi_memcpy` 0x002FF22C, named by zlib's calls; `__aeabi_idivmod` 0x002FE210, named by the call armcc emits for `a / b` with `a % b` (`fn_005E70E0`, `fn_005E6D08` match only with it) |
+| 0x002FCD84-0x003038D0 | C library, second part | the other 129 Thumb functions; `malloc` 0x002FD638, `free` 0x002FF1D4, `__aeabi_memcpy` 0x002FF22C, named by zlib's calls; `__aeabi_idivmod` 0x002FE210, named by the call armcc emits for `a / b` with `a % b` (`fn_005E70E0`, `fn_005E6D08` match only with it); `__aeabi_memclr4` 0x002FF080 and `__aeabi_memcpy4` 0x0010ED68 (outside this region), named by the calls armcc emits for `memset` and for the assignment of a word-aligned struct at the original call sites of `fn_005E9304` |
 | 0x00486160-0x0055E8C8 | Network libraries (NEX, PIA), 3,784 functions | below |
 
 ### Network libraries (2026-12-18)

@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-extern "C" void fn_002FF080(void* arg0, u32 arg1);
+extern "C" void __aeabi_memclr4(void* arg0, u32 arg1);
 
 // Read-only object at 0x00E64E24 (0x20 bytes), stored at offset 0 (a vtable, hypothesis).
 extern const u32 lbl_00E64E24[];
@@ -19,7 +19,7 @@ struct UnkObj {
 
 extern "C" UnkObj* fn_005E7004(UnkObj* self) {
     self->unk00 = lbl_00E64E24;
-    fn_002FF080(self->unk04, sizeof(self->unk04));
-    fn_002FF080(self->unk5C, sizeof(self->unk5C));
+    __aeabi_memclr4(self->unk04, sizeof(self->unk04));
+    __aeabi_memclr4(self->unk5C, sizeof(self->unk5C));
     return self;
 }

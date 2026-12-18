@@ -10,7 +10,7 @@ extern u8* lbl_00FCF7EC;
 extern void* lbl_00F31FC4;
 extern u8* lbl_00FB6B7C;
 
-extern "C" void fn_0010ED68(void* dst, void* src, u32 size);
+extern "C" void __aeabi_memcpy4(void* dst, void* src, u32 size);
 extern "C" int fn_002AF390(void* arg0, void* arg1);
 extern "C" int fn_002AF210(void* arg0, u32 arg1);
 extern "C" int fn_002AE018(void* arg0);
@@ -28,7 +28,7 @@ extern "C" int fn_005DD674(u8* self) {
     UnkSub* sub = (UnkSub*)(self + 0x92FAC);
     switch (*(s8*)(self + 0x42C42)) {
     case 0:
-        fn_0010ED68(lbl_00FCF7EC + 0x5C, self + 0x30 + sub->unkC4 * 0x15204, 0x15204);
+        __aeabi_memcpy4(lbl_00FCF7EC + 0x5C, self + 0x30 + sub->unkC4 * 0x15204, 0x15204);
         *(s8*)(self + 0x42C42) += 1;
         break;
     case 1:
