@@ -1597,6 +1597,66 @@ game/unit_005E9304.cpp:
 game/unit_005E9678.cpp:
 	.text       start:0x005E9678 end:0x005E97A4
 
+game/unit_005E97A4.cpp:
+	.text       start:0x005E97A4 end:0x005E9940
+
+game/unit_005E9940.cpp:
+	.text       start:0x005E9940 end:0x005E9A44
+
+game/unit_005E9A44.cpp:
+	.text       start:0x005E9A44 end:0x005E9B08
+
+game/unit_005E9B08.cpp:
+	.text       start:0x005E9B08 end:0x005E9B90
+
+game/unit_005E9B90.cpp:
+	.text       start:0x005E9B90 end:0x005E9B9C
+
+game/unit_005E9B9C.cpp:
+	.text       start:0x005E9B9C end:0x005E9D24
+
+game/unit_005E9D24.cpp:
+	.text       start:0x005E9D24 end:0x005EA064
+
+game/unit_005EA064.cpp:
+	.text       start:0x005EA064 end:0x005EA1B4
+
+game/unit_005EA5D8.cpp:
+	.text       start:0x005EA5D8 end:0x005EA5F8
+
+game/unit_005EA5F8.cpp:
+	.text       start:0x005EA5F8 end:0x005EA924
+
+game/unit_005EBB24.cpp:
+	.text       start:0x005EBB24 end:0x005EBC28
+
+game/unit_005EBC28.cpp:
+	.text       start:0x005EBC28 end:0x005EBC7C
+
+game/unit_005ED4E8.cpp:
+	.text       start:0x005ED4E8 end:0x005ED650
+
+game/unit_005ED650.cpp:
+	.text       start:0x005ED650 end:0x005ED674
+
+game/unit_005ED674.cpp:
+	.text       start:0x005ED674 end:0x005ED704
+
+game/unit_005EDC78.cpp:
+	.text       start:0x005EDC78 end:0x005EDC88
+
+game/unit_005EDC88.cpp:
+	.text       start:0x005EDC88 end:0x005EDCBC
+
+game/unit_005EDCBC.cpp:
+	.text       start:0x005EDCBC end:0x005EDCF4
+
+game/unit_005EDE18.cpp:
+	.text       start:0x005EDE18 end:0x005EDED4
+
+game/unit_005EDED4.cpp:
+	.text       start:0x005EDED4 end:0x005EE078
+
 game/unit_00627490.cpp:
 	.text       start:0x00627490 end:0x006274C8
 

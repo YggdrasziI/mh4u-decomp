@@ -173,6 +173,7 @@ GAME_NON_MATCHING: set[str] = {
     "game/unit_005E3730.cpp",
     "game/unit_005E3834.cpp",
     "game/unit_005E46C8.cpp",
+    "game/unit_005E47B4.cpp",
     "game/unit_005E5414.cpp",
     "game/unit_005E588C.cpp",
     "game/unit_005E59F4.cpp",
