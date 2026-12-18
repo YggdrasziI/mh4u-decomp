@@ -19,3 +19,4 @@ Milestones, newest last.
 | 2026-12-17 | Two more per-class families through the same table (slot 0x38): two written, 530 clones | 0.82 % | 2018 / 40035 |
 | 2026-12-18 | First region batch: 20 leaf functions with loops across the game, 12 matched; the game compiler narrowed to 4.1 b791-b1454 without b894 | 0.84 % | 2030 / 40035 |
 | 2026-12-18 | Region 0x005DD000 (cArea...), first batch: 17 of 20 matched | 0.84 % | 2048 / 40035 |
+| 2026-12-18 | Region 0x005DD000, second batch: 12 of 20 matched; the float functions stay unfinished | 0.85 % | 2060 / 40035 |

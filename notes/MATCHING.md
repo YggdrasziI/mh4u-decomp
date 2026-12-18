@@ -28,6 +28,14 @@ Techniques proven on this game, by symptom. What other armcc projects found:
 - **A loop or tests merged, threaded or unrolled where the original keeps them**: a
   `static inline` helper, or a `do { } while (++i < N)` loop (`fn_001BADF0`, `fn_00B46708`).
 
+- **Float code (VFP) of 0x005E3000-0x005E3948**: matrix products and box-against-plane
+  tests stayed at 59-80 %. Other `--fpmode` values and `-Ospace` give no gain. What
+  helped: `--fpmode=fast` reassociates the products itself (write the plain sum); a
+  literal kept in a register (`fmacs` by 1.0) is a `float one = 1.0f` local; 0.0f first
+  in the pool comes from a local or a zeroing Vec3 constructor; a 3-float add loaded
+  `fldmias r!, {s0}` then `{s1, s2}` is an inline `operator+` returning by value. What
+  is missing: plane and global loads repeated inside the loop in the original.
+
 ## Tried, not matched
 
 - `fn_001D4114` (turns a 16-bit angle by a step): the float product is computed before the
