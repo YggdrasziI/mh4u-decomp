@@ -181,6 +181,14 @@ GAME_NON_MATCHING: set[str] = {
     "game/unit_005E6BC0.cpp",
     "game/unit_005E7108.cpp",
     "game/unit_005E7204.cpp",
+    "game/unit_005E7308.cpp",
+    "game/unit_005E7B40.cpp",
+    "game/unit_005E8CC4.cpp",
+    "game/unit_005E9678.cpp",
+    "game/unit_005E9B9C.cpp",
+    "game/unit_005E9D24.cpp",
+    "game/unit_005EBB24.cpp",
+    "game/unit_005EDED4.cpp",
     "game/unit_00B46708.cpp",
 }
 
