@@ -22,3 +22,4 @@ Milestones, newest last.
 | 2026-12-18 | Region 0x005DD000, second batch: 12 of 20 matched; the float functions stay unfinished | 0.85 % | 2060 / 40035 |
 | 2026-12-18 | Region 0x005DD000, third batch without float code: 16 matched, 4 pending | 0.86 % | 2076 / 40035 |
 | 2026-12-18 | Region 0x005DD000, fourth batch: 16 of 20 matched; `__aeabi_idivmod` named | 0.86 % | 2092 / 40035 |
+| 2026-12-18 | Region 0x005DD000, fifth batch (first part): 11 matched; `__aeabi_memcpy4`, `__aeabi_memclr4` named | 0.87 % | 2103 / 40035 |
