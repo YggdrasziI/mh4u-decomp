@@ -1580,10 +1580,7 @@ game/unit_005E8B94.cpp:
 	.text       start:0x005E8B94 end:0x005E8CC4
 
 game/unit_005E8CC4.cpp:
-	.text       start:0x005E8CC4 end:0x005E8FE4
-
-game/unit_005E8FE4.cpp:
-	.text       start:0x005E8FE4 end:0x005E8FF0
+	.text       start:0x005E8CC4 end:0x005E8FF0
 
 game/unit_005E8FF0.cpp:
 	.text       start:0x005E8FF0 end:0x005E91AC
