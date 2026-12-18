@@ -1548,6 +1548,8 @@ game/unit_005E759C.cpp:
 
 game/unit_005E76A0.cpp:
 	.text       start:0x005E76A0 end:0x005E7A24
+	.text       start:0x005EA5F8 end:0x005EA924
+	.bss        start:0x01090A34 end:0x01090F88
 
 game/unit_005E7A24.cpp:
 	.text       start:0x005E7A24 end:0x005E7B40
@@ -1623,9 +1625,6 @@ game/unit_005EA064.cpp:
 
 game/unit_005EA5D8.cpp:
 	.text       start:0x005EA5D8 end:0x005EA5F8
-
-game/unit_005EA5F8.cpp:
-	.text       start:0x005EA5F8 end:0x005EA924
 
 game/unit_005EBB24.cpp:
 	.text       start:0x005EBB24 end:0x005EBC28
